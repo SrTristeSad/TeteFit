@@ -38,6 +38,13 @@ replace("frontend/src/views/MobileOnboarding.jsx", "{t('openGym Offline has no i
 replace("frontend/index.html", "<title>openGym</title>", "<title>TeteFit</title>")
 replace("frontend/index.html", "<meta name=\"apple-mobile-web-app-title\" content=\"openGym\">", "<meta name=\"apple-mobile-web-app-title\" content=\"TeteFit\">")
 replace("frontend/src/App.jsx", "de.dataset.theme === 'light' ? '#f2f2f7' : '#000000'", "de.dataset.theme === 'light' ? '#fff7fa' : '#000000'")
+replace("frontend/android/app/src/main/res/values/styles.xml", "<item name=\"android:background\">@drawable/splash</item>", "<item name=\"android:background\">@drawable/tetefit_splash</item>")
+replace("frontend/android/app/src/main/res/values/styles.xml", "<item name=\"windowSplashScreenBackground\">#FF0C0E12</item>", "<item name=\"windowSplashScreenBackground\">#FFFFF7FA</item>\n        <item name=\"windowSplashScreenAnimatedIcon\">@drawable/tetefit_icon</item>")
+replace("frontend/index.html", "<meta name=\"theme-color\" content=\"#0c0e12\">", "<meta name=\"theme-color\" content=\"#fff7fa\">")
+replace("frontend/index.html", "#boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}", "#boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#fff7fa;transition:opacity .22s ease-out}")
+replace("frontend/index.html", "#boot.fail div{max-width:340px;font:15px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#e6e8ec;text-align:center}", "#boot.fail div{max-width:340px;font:15px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#42283b;text-align:center}")
+replace("frontend/index.html", "color:#0c0e12;background:#a3e635;border:0", "color:#ffffff;background:#963c65;border:0")
+replace("frontend/index.html", "  <svg viewBox=\"80 140 352 250\">\n    <ellipse cx=\"256\" cy=\"372\" rx=\"150\" ry=\"9\"/>\n    <g class=\"db\" fill=\"#a3e635\">\n      <rect class=\"bar\" x=\"80\" y=\"242\" width=\"352\" height=\"28\"/>\n      <rect class=\"pl in\" x=\"131\" y=\"169\" width=\"47\" height=\"174\"/>\n      <rect class=\"pr in\" x=\"334\" y=\"169\" width=\"47\" height=\"174\"/>\n      <rect class=\"pl outer\" x=\"80\" y=\"199\" width=\"36\" height=\"114\"/>\n      <rect class=\"pr outer\" x=\"396\" y=\"199\" width=\"36\" height=\"114\"/>\n    </g>\n  </svg>", "  <svg viewBox=\"0 0 48 48\" aria-hidden=\"true\">\n    <g fill=\"none\" stroke=\"#963c65\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      <path d=\"M24 40 7 23C-1 14 10 3 19 12l5 5 5-5c9-9 20 2 12 11Z\"/>\n      <path d=\"M9 25h9l4-7 5 13 4-6h8\"/>\n    </g>\n  </svg>")
 # Keep Java namespace and custom plugin classes intact. Change only the installable app ID.
 replace("frontend/android/app/build.gradle", 'applicationId "ch.duartesantos.opengym"', 'applicationId "com.srtristesad.tetefit"')
 for name in ("main", "offline", "debug"):
@@ -52,6 +59,12 @@ cfg["backgroundColor"] = "#fff7fa"
 cfg["android"]["allowMixedContent"] = False
 cfg["plugins"]["SplashScreen"]["backgroundColor"] = "#fff7fa"
 edits[p] = json.dumps(cfg, indent=2) + "\n"
+# Keep original alias classes but give each launcher entry the TeteFit mark.
+p = up / "frontend/android/app/src/main/AndroidManifest.xml"
+import re
+src = p.read_text(encoding="utf-8")
+src = re.sub(r'android:(icon|roundIcon)="@mipmap/ic_launcher[^"]*"', r'android:\1="@drawable/tetefit_icon"', src)
+edits[p] = src
 for p, src in edits.items():
     p.write_text(src, encoding="utf-8")
 for src in (root / "overlay").rglob("*"):

@@ -27,3 +27,9 @@ Não há APK validado neste commit. O lembrete utiliza a janela de 60 dias do up
 ## Interface
 
 O painel inicial mantém os controles de treino do openGym e acrescenta cartões para agenda, alarmes, biblioteca e evolução. A agenda abre o editor da data selecionada. O logotipo vetorial é provisório; ícones nativos e splash ainda precisam ser substituídos.
+
+## Compilação pelo GitHub Actions
+
+Abra Actions → TeteFit Android → Run workflow. O workflow também roda após pushes relevantes em main. Quando a execução estiver verde, baixe o artefato TeteFit-Android-debug, extraia o ZIP e instale TeteFit-debug.apk. O APK é de teste; a assinatura debug do runner pode mudar entre builds. Não desinstale uma versão com dados sem antes exportar um backup. A assinatura persistente de distribuição será feita separadamente.
+
+O build verifica a assinatura do APK, o pacote com.srtristesad.tetefit.offline.test, a ausência de permissões de rede e a presença da permissão de notificações. O ícone e splash próprios foram adicionados como recursos vetoriais, mas a aparência real e o funcionamento dos alarmes ainda exigem instalação no dispositivo. As opções de ícones alternativas herdadas usam o mesmo símbolo nesta versão.

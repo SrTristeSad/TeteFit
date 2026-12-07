@@ -1,0 +1,47 @@
+name: TeteFit Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'overlay/**'
+      - 'scripts/**'
+      - '.github/workflows/android.yml'
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Check scripts
+        run: |
+          bash -n scripts/import-upstream.sh scripts/build-android.sh scripts/verify-apk.sh
+          python3 -m py_compile scripts/apply-overlay.py
+      - name: Import pinned openGym and check overlay twice
+        run: |
+          bash scripts/import-upstream.sh
+          python3 scripts/apply-overlay.py
+          python3 scripts/apply-overlay.py
+      - name: Build and verify APK
+        run: bash scripts/build-android.sh
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TeteFit-Android-debug
+          path: dist/TeteFit-debug.apk
+          if-no-files-found: error
+          retention-days: 14

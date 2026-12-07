@@ -45,7 +45,7 @@ jobs:
           python3 -m py_compile scripts/apply-overlay.py scripts/verify-media-1080.py
           python3 scripts/test-media-1080.py
           python3 tests/test-overlay-migration.py
-          node --test tests/display-policy.test.mjs
+          node --test tests/display-policy.test.mjs tests/alarm-backup.test.mjs
           mkdir -p /tmp/tetefit-alarm-tests
           javac -d /tmp/tetefit-alarm-tests overlay/frontend/android/app/src/main/java/ch/duartesantos/opengym/WeeklyAlarmTime.java tests/WeeklyAlarmTimeTest.java
           java -cp /tmp/tetefit-alarm-tests ch.duartesantos.opengym.WeeklyAlarmTimeTest

@@ -35,7 +35,7 @@ O arquivo produzido será `dist/TeteFit.apk`. A compilação verifica assinatura
 
 ## 3. Migrar da versão experimental
 
-Exporte o backup dos treinos na versão de teste antes de instalar a definitiva. Como são pacotes distintos, o Android não transfere dados automaticamente. Importe o backup e confirme fichas, histórico e cargas antes de remover a versão de teste. Os alarmes semanais ainda não fazem parte desse backup; anote os horários e configure-os novamente. Depois de migrar, atualize a versão definitiva sobre a anterior com a mesma assinatura, sem desinstalar.
+Exporte o backup dos treinos na versão de teste antes de instalar a definitiva. Como são pacotes distintos, o Android não transfere dados automaticamente. Importe o backup e confirme fichas, histórico e cargas antes de remover a versão de teste. Backups novos incluem os alarmes semanais; confira a agenda e conceda novamente as permissões do Android. Backups antigos preservam os alarmes existentes. Depois de migrar, atualize a versão definitiva sobre a anterior com a mesma assinatura, sem desinstalar.
 
 ## Validação
 

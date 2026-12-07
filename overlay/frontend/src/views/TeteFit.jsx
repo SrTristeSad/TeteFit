@@ -67,6 +67,8 @@ export function TeteWeek() {
   const [offset, setOffset] = useState(0)
   const [alarms, setAlarms] = useState({})
   const [exact, setExact] = useState(false)
+  const [notificationAllowed, setNotificationAllowed] = useState(true)
+  const [pending, setPending] = useState(false)
   const [selected, setSelected] = useState(null)
   const [time, setTime] = useState('07:00')
   const [status, setStatus] = useState('')
@@ -79,7 +81,7 @@ export function TeteWeek() {
   }, [selected])
   async function refresh() {
     if (!android) return
-    try { const r = await Alarm.status(); setAlarms(r.alarms || {}); setExact(r.exact) }
+    try { const r = await Alarm.status(); setAlarms(r.alarms || {}); setExact(r.exact); setNotificationAllowed(r.notifications !== false); setPending(!!r.pending) }
     catch { setStatus('Não foi possível consultar os alarmes.') }
   }
   useEffect(() => { refresh(); const resume = () => { if (document.visibilityState === 'visible') refresh() }; document.addEventListener('visibilitychange', resume); return () => document.removeEventListener('visibilitychange', resume) }, [])
@@ -99,11 +101,22 @@ export function TeteWeek() {
       }
       await Alarm.save({day: selected, time, enabled})
       if (enabled && useStore.getState().S.reminder?.on) useStore.getState().update(s => { s.reminder = {...s.reminder, on: false, nudge: false} })
+      useStore.getState().autoBackupNow()
       await refresh()
       setSelected(null)
       setStatus(enabled ? 'Alarme semanal salvo.' : 'Alarme desligado.')
     } catch { setStatus('Não foi possível salvar o alarme. Verifique as permissões do Android.') }
     finally { setBusy(false) }
+  }
+  async function enableRestoredAlarms() {
+    try {
+      let permission = await LocalNotifications.checkPermissions()
+      if (permission.display !== 'granted') permission = await LocalNotifications.requestPermissions()
+      if (permission.display !== 'granted') { setStatus('Autorize notificações nos ajustes do Android.'); return }
+      const r = await Alarm.status()
+      if (!r.exact) { await Alarm.openPermission(); return }
+      await refresh()
+    } catch { setStatus('Não foi possível ativar os alarmes restaurados.') }
   }
   const dates = datesFor(offset)
   return <main className="tf-page tf-simple">
@@ -126,6 +139,10 @@ export function TeteWeek() {
       <input type="time" aria-label="Horário do alarme" value={time} onChange={e => setTime(e.target.value)} disabled={busy}/>
       <button className="tf-primary" onClick={() => save(true)} disabled={busy}>{busy ? 'Salvando…' : 'Salvar alarme'}</button>
       {alarms[String(selected)] && <button className="tf-link" onClick={() => save(false)} disabled={busy}>Desligar alarme</button>}
+    </section>}
+    {android && Object.keys(alarms).length > 0 && (pending || !notificationAllowed || !exact) && <section className="tf-card tf-alarm">
+      <p>Há alarmes salvos. Autorize notificações e alarmes exatos para ativá-los.</p>
+      <button className="tf-primary" onClick={enableRestoredAlarms}>Ativar alarmes</button>
     </section>}
     {android && !exact && <p className="tf-note">Para tocar na hora marcada, o Android precisa autorizar alarmes exatos.</p>}
     <p role="status" aria-live="polite">{status}</p>

@@ -13,6 +13,7 @@ import java.util.Calendar;
 @CapacitorPlugin(name = "TeteAlarm")
 public class TeteAlarmPlugin extends Plugin {
     private static final String PREFS = "tetefit_weekly_alarms";
+    private static final String PENDING = "restore_pending";
     private static final String FIRE = "tetefit.ALARM_FIRE";
     private static final String STOP = "tetefit.ALARM_STOP";
     private static final String CHANNEL = "tetefit_ringing_v1";
@@ -20,6 +21,10 @@ public class TeteAlarmPlugin extends Plugin {
     private static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE); }
     private static AlarmManager manager(Context c) { return c.getSystemService(AlarmManager.class); }
     private static boolean exact(Context c) { return Build.VERSION.SDK_INT < 31 || manager(c).canScheduleExactAlarms(); }
+    private static boolean notifications(Context c) {
+        return Build.VERSION.SDK_INT < 24 || c.getSystemService(NotificationManager.class).areNotificationsEnabled();
+    }
+    private static boolean canRing(Context c) { return exact(c) && notifications(c); }
     private static PendingIntent fire(Context c, int day) {
         return PendingIntent.getBroadcast(c, 81000 + day, new Intent(c, AlarmReceiver.class).setAction(FIRE).putExtra("day", day), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
@@ -31,24 +36,75 @@ public class TeteAlarmPlugin extends Plugin {
         AlarmManager am = manager(c);
         PendingIntent pi = fire(c, day);
         am.cancel(pi);
-        if (!valid(time) || !exact(c)) return;
+        if (!valid(time) || !canRing(c)) return;
         long next = WeeklyAlarmTime.next(Calendar.getInstance(), day, time);
         am.setAlarmClock(new AlarmManager.AlarmClockInfo(next, show(c)), pi);
     }
+    private static boolean hasAlarms(Context c) {
+        for (int d = 0; d < 7; d++) if (valid(prefs(c).getString(String.valueOf(d), null))) return true;
+        return false;
+    }
+    private static void scheduleAll(Context c) {
+        for (int d = 0; d < 7; d++) schedule(c, d, prefs(c).getString(String.valueOf(d), null));
+    }
     static void restore(Context c) {
-        if (!exact(c)) return;
+        try {
+            scheduleAll(c);
+            prefs(c).edit().putBoolean(PENDING, hasAlarms(c) && !canRing(c)).apply();
+        } catch (RuntimeException e) {
+            prefs(c).edit().putBoolean(PENDING, hasAlarms(c)).apply();
+            android.util.Log.w("TeteAlarm", "Could not restore weekly alarms", e);
+        }
+    }
+    @PluginMethod public void replaceWeekly(PluginCall call) {
+        JSObject requested = call.getObject("alarms");
+        if (requested == null) { call.reject("Invalid weekly alarms"); return; }
+        java.util.Iterator<String> keys = requested.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            Object value = requested.opt(key);
+            if (!key.matches("[0-6]") || !(value instanceof String) || !valid((String)value)) {
+                call.reject("Invalid weekly alarm entry"); return;
+            }
+        }
+        Context c = getContext();
+        SharedPreferences p = prefs(c);
+        String[] before = new String[7];
+        boolean wasPending = p.getBoolean(PENDING, false);
+        SharedPreferences.Editor edit = p.edit();
         for (int d = 0; d < 7; d++) {
-            try { schedule(c, d, prefs(c).getString(String.valueOf(d), null)); } catch (RuntimeException e) { android.util.Log.w("TeteAlarm", "Could not restore day " + d, e); }
+            String key = String.valueOf(d);
+            before[d] = p.getString(key, null);
+            if (requested.has(key)) edit.putString(key, requested.optString(key)); else edit.remove(key);
+        }
+        boolean pending = requested.length() > 0 && !canRing(c);
+        try {
+            if (!edit.putBoolean(PENDING, pending).commit()) throw new IllegalStateException("Alarm storage unavailable");
+            scheduleAll(c);
+            JSObject result = new JSObject();
+            result.put("pending", pending);
+            call.resolve(result);
+        } catch (RuntimeException e) {
+            SharedPreferences.Editor rollback = p.edit().putBoolean(PENDING, wasPending);
+            for (int d = 0; d < 7; d++) {
+                String key = String.valueOf(d);
+                if (before[d] == null) rollback.remove(key); else rollback.putString(key, before[d]);
+            }
+            rollback.commit();
+            restore(c);
+            call.reject("Could not restore weekly alarms", e);
         }
     }
     @PluginMethod public void status(PluginCall call) {
         Context c = getContext();
+        if (prefs(c).getBoolean(PENDING, false) && canRing(c)) restore(c);
         JSObject result = new JSObject(), alarms = new JSObject();
         for (int d = 0; d < 7; d++) {
             String t = prefs(c).getString(String.valueOf(d), null);
             if (valid(t)) alarms.put(String.valueOf(d), t);
         }
-        result.put("alarms", alarms); result.put("exact", exact(c)); call.resolve(result);
+        result.put("alarms", alarms); result.put("exact", exact(c)); result.put("notifications", notifications(c));
+        result.put("pending", prefs(c).getBoolean(PENDING, false)); call.resolve(result);
     }
     @PluginMethod public void openPermission(PluginCall call) {
         try {
@@ -61,7 +117,7 @@ public class TeteAlarmPlugin extends Plugin {
         boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
         if (day == null || day < 0 || day > 6 || (enabled && !valid(time))) { call.reject("Invalid alarm"); return; }
         Context c = getContext();
-        if (enabled && !exact(c)) { call.reject("Exact alarm permission required"); return; }
+        if (enabled && !canRing(c)) { call.reject("Exact alarm permission required"); return; }
         String key = String.valueOf(day), old = prefs(c).getString(key, null);
         try {
             SharedPreferences.Editor edit = prefs(c).edit();
@@ -89,7 +145,7 @@ public class TeteAlarmPlugin extends Plugin {
             int day = intent.getIntExtra("day", -1);
             if (day < 0 || day > 6) return;
             String time = prefs(c).getString(String.valueOf(day), null);
-            if (!valid(time)) return;
+            if (!valid(time) || !canRing(c)) return;
             try { schedule(c, day, time); } catch (RuntimeException e) { android.util.Log.w("TeteAlarm", "Could not schedule next weekly alarm", e); }
             try {
                 Intent ring = new Intent(c, RingService.class);

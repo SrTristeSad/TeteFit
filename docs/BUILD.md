@@ -105,3 +105,7 @@ A CI 47743433272 falhou ao reaplicar a alteração do cartão Workout.jsx: a res
 ### Instalação definitiva (opcional)
 
 O build local agora aceita `bash scripts/build-android.sh release`, com chave privada fornecida externamente e código de versão crescente. Veja [RELEASE.md](RELEASE.md). O APK de teste permanece inalterado; a versão definitiva tem pacote distinto. Não foram criadas chaves nem testado o build release nesta etapa.
+
+### Backup de alarmes semanais
+
+Os novos backups JSON, ZIP e automáticos incluem `tetefitWeeklyAlarms` versão 1, com dias 0–6 e horários HH:mm. A extensão fica fora do perfil importado. Backups antigos ou inválidos não alteram os alarmes atuais; um mapa válido vazio desativa todos. A confirmação informa a substituição. A restauração nativa valida dados, usa os mesmos IDs por dia e tenta reverter em caso de falha. Quando faltam permissões, os horários permanecem salvos e a agenda oferece ativação. Exportações manuais falham se não conseguem ler os alarmes; backups automáticos preservam os treinos e registram aviso no console. Testes da extensão adicionados à CI. Corrigida a atribuição Gradle do código de versão (falha da CI 47744362301). Compilação e testes reais em Android pendentes.

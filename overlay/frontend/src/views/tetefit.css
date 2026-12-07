@@ -95,3 +95,6 @@
 .tf-alarm-edit { margin-top: 14px; }
 .tf-alarm-edit h2 { text-transform: capitalize; }
 @media (prefers-reduced-motion: reduce) { .tf-simple *, .tf-workout * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Full-HD landscape demonstration: keep the complete exercise in frame. */
+.exmedia.tf-hd-media:not(.mini):not(.compact) video.catvid { height: auto; aspect-ratio: 16 / 9; width: 100%; object-fit: contain; background: #fff; }

@@ -38,10 +38,16 @@ jobs:
           sdkmanager --version
           test -f "$ANDROID_HOME/platforms/android-36/android.jar"
           test -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
+      - name: Ensure FFmpeg for synthetic video tests
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Check scripts
         run: |
           for script in scripts/*.sh; do bash -n "$script"; done
-          python3 -m py_compile scripts/apply-overlay.py scripts/verify-media-1080.py
+          python3 -m py_compile scripts/apply-overlay.py scripts/verify-media-1080.py scripts/verify-video-apk.py
           python3 scripts/test-media-1080.py
           node --test scripts/test-video-library.mjs
       - name: Import pinned openGym and check overlay twice

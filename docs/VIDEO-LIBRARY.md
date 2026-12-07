@@ -24,3 +24,7 @@ TETEFIT_VIDEO_DIR=/caminho/privado/free-exercise-db-with-videos bash scripts/bui
 Para um mapeamento manual revisado, defina também TETEFIT_VIDEO_MAP com o caminho de um JSON no formato {"id-openGym":"id-externo"}. O script valida resolução e codec de cada vídeo usado e gera upstream/frontend/tetefit-video-mapping-report.json para revisão. Ele copia apenas os vídeos mapeados. Não garante cobertura de todo o catálogo, qualidade visual, nem valida direitos autorais.
 
 A autorização dos vídeos e o primeiro build com o conjunto HD ainda estão pendentes.
+
+## Verificação da reprodução e do pacote
+
+O player de HD usa a proporção original 16:9 e o URL local do APK, sem carregar esses vídeos grandes no cache de pequenos clipes. Quando a fonte muda, uma falha anterior é limpa. O verificador compara os arquivos referenciados no índice com o diretório dist, os assets Android sincronizados e o APK final. A CI também gera um vídeo sintético Full HD com FFmpeg para testar o caminho de importação e a rejeição de associações por ID/equipamento incorretos; esse vídeo não é distribuído no APK. Testes reais de reprodução e de fluidez em um telefone ainda são necessários. A fonte externa continua opcional e nenhum vídeo de terceiros foi incorporado no build público.

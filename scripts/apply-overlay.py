@@ -59,6 +59,10 @@ replace("frontend/src/store/useStore.js", "if (!saved.lang) s.lang = detectedLan
 replace("frontend/src/lib/anim-packs.js", "choice: readChoice(v?.choice ?? DEFAULT_CHOICE), wifiOnly: v?.wifiOnly !== false, offer", "choice: 1080, wifiOnly: v?.wifiOnly !== false, offer")
 replace("frontend/src/components/Animations.jsx", "import { tourState } from '../lib/tour.js'", "import { tourState } from '../lib/tour.js'\nimport teteVideos from '../lib/tetefit-video-index.json'")
 replace("frontend/src/components/Animations.jsx", "  const packs = useAnimPacks()\n  const builtin = ex?.gif ? gifSrc(ex, figure) : null", "  const packs = useAnimPacks()\n  const mode = useStore(s => s.S.exFigure)\n  const builtin = ex?.gif ? gifSrc(ex, figure) : null\n  const video = (mode === 'male' || mode === 'female') ? teteVideos.entries?.[ex?.id]?.[mode] : null\n  if (video) return { still: false, sources: [video, ...(builtin ? [builtin] : [])] }")
+replace("frontend/src/components/Media.jsx", "  const clipSrc = useClipInMemory(clip)", "  // HD clips are local APK assets. Avoid loading hundreds of MB into the small-clip blob cache.\n  const teteHD = typeof clip === 'string' && clip.startsWith('tetefit-videos/')\n  const clipSrc = useClipInMemory(clip, MOBILE && !teteHD)")
+replace("frontend/src/components/Media.jsx", "  const [tried, setTried] = useState({ key: sourcesKey, i: 0 })", "  useEffect(() => { setFailed(null) }, [sourcesKey])\n  const [tried, setTried] = useState({ key: sourcesKey, i: 0 })")
+replace("frontend/src/components/Media.jsx", "className={'exmedia' + (compact ? ' compact' : '')", "className={'exmedia' + (teteHD ? ' tf-hd-media' : '') + (compact ? ' compact' : '')")
+replace("frontend/src/components/Media.jsx", "<video ref={videoRef} className=\"catvid\" src={clipSrc}", "<video key={gif} ref={videoRef} className=\"catvid\" src={clipSrc}")
 # Keep Java namespace and custom plugin classes intact. Change only the installable app ID.
 replace("frontend/android/app/build.gradle", 'applicationId "ch.duartesantos.opengym"', 'applicationId "com.srtristesad.tetefit"')
 for name in ("main", "offline", "debug"):

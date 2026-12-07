@@ -37,4 +37,5 @@ apk=upstream/frontend/android/app/build/outputs/apk/offline/debug/app-offline-de
 test -f "$apk"
 cp "$apk" dist/TeteFit-debug.apk
 bash scripts/verify-apk.sh dist/TeteFit-debug.apk
+python3 scripts/verify-video-apk.py upstream/frontend dist/TeteFit-debug.apk
 echo "APK: dist/TeteFit-debug.apk"

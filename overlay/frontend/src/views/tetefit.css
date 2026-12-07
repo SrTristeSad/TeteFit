@@ -176,3 +176,18 @@
 .tf-workout .tf-finish-set { margin-top:14px; min-height:48px; }
 :root[data-theme="light"] .tf-workout .setrow.done { background:#f9e5ee; }
 @media(max-width:360px) { .tf-simple { padding-inline:12px; } .tf-agenda-row { grid-template-columns:43px minmax(0,1fr) auto; gap:5px; } .tf-agenda-end { gap:3px; } .tf-completion { width:20px;height:20px; } }
+
+/* Approved workout detail: actual logged sets/reps, no extra state or fabricated targets. */
+.tf-set-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0 12px; }
+.tf-set-summary>span { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:4px; padding:10px 8px; min-height:42px; border-radius:14px; background:var(--surface-2); color:var(--label); font-size:13px; text-align:center; }
+.tf-set-summary>span:only-child { grid-column:1/-1; }
+.tf-set-summary .icn { color:var(--acc-ink); font-size:19px; margin-inline-end:3px; }
+:root[data-theme="light"] #timer.rest { background:#fff9fb; border:1px solid #efd6e3; border-radius:20px; box-shadow:0 8px 26px rgba(89,29,59,.14); }
+:root[data-theme="light"] #timer.rest .t { color:#8c244b; font-weight:750; }
+:root[data-theme="light"] #timer.rest .lbl { color:#705965; }
+#timer.rest .tclock .lbl { order:-1; }
+:root[data-theme="light"] #timer.rest .acts .btn:not(.primary) { border-radius:999px; background:#f7e2eb; color:#8c244b; }
+:root[data-theme="light"] #timer.rest .acts .skip { border-radius:999px; background:#8c244b; color:#fff; }
+.tf-page .tf-alarm-edit { scroll-margin-bottom:96px; }
+.tf-agenda-row button:focus-visible { position:relative; z-index:1; }
+@media(max-width:360px) { .tf-set-summary>span { font-size:12px; } .tf-set-summary { gap:5px; } }

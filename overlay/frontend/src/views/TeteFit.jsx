@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { effectiveRoutines, effectiveRoutineIds } from '../lib/history.js'
@@ -36,8 +36,9 @@ export function TeteHome() {
   const [brokenArt, setBrokenArt] = useState(null)
   const art = first ? imgSrc(first, figureOf(S)) : null
   const start = () => {
-    if (S.active || sessions.length > 1) return nav('/workout')
+    if (S.active) return nav('/workout')
     if (complete) return nav('/history')
+    if (sessions.length > 1) return nav('/workout')
     if (routines.length) return startOrPreview(effectiveRoutineIds(S, today))
     nav('/plan')
   }
@@ -46,7 +47,7 @@ export function TeteHome() {
       <button className="tf-icon" aria-label="Perfil e configurações" onClick={() => nav('/settings')}><Icon name="person"/></button>
     </header>
     <section className="tf-card tf-clean-days">
-      <div className="tf-days">{datesFor().map(d => <button key={isoOf(d)} className={'tf-day' + (isoOf(d) === today ? ' current' : '')} onClick={() => nav('/tetefit-week')}><small>{short.format(d).replace('.', '')}</small><b>{d.getDate()}</b><span className={effectiveRoutines(S, isoOf(d)).length ? 'tf-dot planned' : 'tf-dot'}/></button>)}</div>
+      <div className="tf-days">{datesFor().map(d => <button key={isoOf(d)} aria-label={weekday.format(d) + ', ' + dateText.format(d)} aria-current={isoOf(d) === today ? 'date' : undefined} className={'tf-day' + (isoOf(d) === today ? ' current' : '')} onClick={() => nav('/tetefit-week')}><small>{short.format(d).replace('.', '')}</small><b>{d.getDate()}</b><span className={effectiveRoutines(S, isoOf(d)).length ? 'tf-dot planned' : 'tf-dot'}/></button>)}</div>
     </section>
     <section className="tf-hero tf-flat-hero">
       <h2 className="tf-hero-title">Treino de hoje</h2>
@@ -70,6 +71,12 @@ export function TeteWeek() {
   const [time, setTime] = useState('07:00')
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
+  const alarmEditor = useRef(null)
+  useEffect(() => {
+    if (selected === null) return
+    alarmEditor.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    alarmEditor.current?.querySelector('input')?.focus({ preventScroll: true })
+  }, [selected])
   async function refresh() {
     if (!android) return
     try { const r = await Alarm.status(); setAlarms(r.alarms || {}); setExact(r.exact) }
@@ -113,7 +120,7 @@ export function TeteWeek() {
       })}
     </section>
     <button className="tf-primary tf-agenda-edit" onClick={() => nav('/plan')}><Icon name="plus"/> Editar agenda</button>
-    {selected !== null && <section className="tf-card tf-alarm tf-alarm-edit" aria-label="Editar alarme">
+    {selected !== null && <section ref={alarmEditor} className="tf-card tf-alarm tf-alarm-edit" aria-label="Editar alarme">
       <div className="tf-section-title"><h2>Alarme de {weekday.format(dates.find(d => d.getDay() === selected))}</h2><button className="tf-link" onClick={() => setSelected(null)} disabled={busy}>Fechar</button></div>
       <p>Repete toda semana neste dia, inclusive se o treino for alterado.</p>
       <input type="time" aria-label="Horário do alarme" value={time} onChange={e => setTime(e.target.value)} disabled={busy}/>

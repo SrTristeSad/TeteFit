@@ -65,3 +65,7 @@ Novos perfis começam com animações em tamanho completo. Na primeira carga de 
 ## Visual aprovado
 
 Início, agenda e treino seguem o mockup em rosa e vinho. A imagem do treino é a demonstração estática disponível do primeiro exercício real; não são usadas fotografias inventadas como demonstrações. Perfil abre configurações; a biblioteca continua acessível pelo início. O botão concluir série usa o mesmo callback do controle existente, somente para uma série comum sem temporizador ou lados separados. O manifesto preserva os componentes nativos de alarme e a CI exige suas permissões e seu registro no APK. Ainda é necessária validação visual e funcional em aparelho físico.
+
+### Refinamento do treino
+
+Cartões de séries e repetições usam dados reais do exercício ativo e só aparecem no modo de cartões para séries comuns; movimentos temporizados, cardio e séries por lado conservam seus controles específicos. O cronômetro existente mantém todas as ações e recebe apenas o acabamento rosa/vinho. O editor de alarme recebe foco ao abrir. A ação de treino concluído prioriza o histórico mesmo em dias com múltiplas sessões. Nenhum teste físico foi realizado.

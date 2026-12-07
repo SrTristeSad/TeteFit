@@ -66,3 +66,5 @@ jobs:
           path: dist/TeteFit-debug.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Verify private release signing with disposable key
+        run: bash scripts/test-release-signing.sh

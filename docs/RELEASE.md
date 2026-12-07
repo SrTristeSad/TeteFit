@@ -39,4 +39,4 @@ Exporte o backup dos treinos na versão de teste antes de instalar a definitiva.
 
 ## Validação
 
-A chave privada ainda não foi criada. O fluxo release foi preparado, mas não foi compilado nem instalado nesta etapa. A CI continua gerando o APK experimental. Não há garantia de migração automática de dados ou funcionamento em aparelho físico.
+A chave privada ainda não foi criada. O fluxo release foi preparado, mas não foi compilado nem instalado nesta etapa. A CI publica apenas o APK experimental e foi configurada para testar duas versões release com uma chave descartável, sem publicar os APKs release. Esse teste não utiliza a chave pessoal do proprietário. Não há garantia de migração automática de dados ou funcionamento em aparelho físico.

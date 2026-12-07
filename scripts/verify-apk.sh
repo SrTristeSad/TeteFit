@@ -29,7 +29,7 @@ for p in INTERNET ACCESS_NETWORK_STATE ACCESS_WIFI_STATE REQUEST_INSTALL_PACKAGE
     exit 1
   fi
 done
-for p in POST_NOTIFICATIONS SCHEDULE_EXACT_ALARM RECEIVE_BOOT_COMPLETED FOREGROUND_SERVICE_MEDIA_PLAYBACK; do
+for p in POST_NOTIFICATIONS SCHEDULE_EXACT_ALARM RECEIVE_BOOT_COMPLETED FOREGROUND_SERVICE_MEDIA_PLAYBACK WAKE_LOCK; do
   grep -q "android.permission.$p" <<< "$permissions" || { echo "Missing alarm permission: $p"; exit 1; }
 done
 manifest="$("$tools" dump xmltree "$apk" --file AndroidManifest.xml)"

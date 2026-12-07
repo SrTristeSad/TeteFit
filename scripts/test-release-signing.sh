@@ -19,8 +19,19 @@ bash scripts/build-android.sh release
 sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 aapt="$(find "$sdk/build-tools" -name aapt2 -type f | sort -V | tail -1)"
 signer="${aapt%/*}/apksigner"
-cert="$("$signer" verify --print-certs dist/TeteFit.apk | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
-[[ "$cert" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Missing signing certificate fingerprint" >&2; exit 1; }
+# Use the SDK verifier API instead of parsing version-dependent CLI labels.
+apksig_jar="${aapt%/*}/lib/apksigner.jar"
+[[ -f "$apksig_jar" ]] || { echo "Android SDK apksigner.jar missing" >&2; exit 1; }
+mkdir -p "$temp/classes"
+javac -cp "$apksig_jar" -d "$temp/classes" scripts/ApkSigningFingerprint.java
+fingerprint() {
+  java -cp "$temp/classes:$apksig_jar" ApkSigningFingerprint "$1"
+}
+keytool -exportcert -keystore "$TETEFIT_KEYSTORE" -alias "$TETEFIT_KEY_ALIAS" \
+  -storepass:env TETEFIT_KEYSTORE_PASSWORD -file "$temp/expected.der"
+expected="$(sha256sum "$temp/expected.der" | cut -d ' ' -f 1)"
+cert="$(fingerprint dist/TeteFit.apk)"
+[[ "$cert" =~ ^[0-9a-f]{64}$ && "$cert" == "$expected" ]] || { echo "Release signer does not match the disposable keystore" >&2; exit 1; }
 # Check a second, higher version built from the already-staged assets.
 # Gradle reuses the build; no second npm install or media staging.
 (
@@ -33,7 +44,7 @@ unsigned=upstream/frontend/android/app/build/outputs/apk/offline/release/app-off
   --ks-pass env:TETEFIT_KEYSTORE_PASSWORD --key-pass env:TETEFIT_KEY_PASSWORD \
   --out "$temp/next.apk" "$temp/next-aligned.apk"
 bash scripts/verify-apk.sh "$temp/next.apk" release 59
-next="$("$signer" verify --print-certs "$temp/next.apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+next="$(fingerprint "$temp/next.apk")"
 [[ "$cert" == "$next" ]] || { echo "Signing certificate changed" >&2; exit 1; }
 echo "Release versions 58 and 59 share the same package and signing certificate."
 echo "CI-only APKs and key discarded; installation and data migration require device tests."

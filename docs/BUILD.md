@@ -117,3 +117,7 @@ A CI 47817098507 passou nos testes de backup e na reaplicação do overlay, mas 
 ### Teste de assinatura definitiva na CI
 
 Após gerar e publicar somente o APK debug, a CI executa um teste do fluxo release com chave PKCS12 descartável e senha aleatória no diretório temporário. Compila versões 58 e 59, valida assinatura, versão, pacote, permissões, alinhamento e ausência de depuração, e compara a impressão SHA-256 do certificado das duas versões. A chave e os APKs release de teste são apagados, sem publicação. Isso verifica pré-requisitos de atualização, não instala o APK nem comprova preservação dos dados em aparelho físico. A chave definitiva do proprietário continua necessária. O verificador agora também exige WAKE_LOCK para a reprodução do alarme.
+
+### Verificação criptográfica do certificado release
+
+A CI 47821764137 compilou e assinou o APK release versão 58 e passou na verificação de pacote, versão, alinhamento e permissões. Falhou depois, na extração textual da impressão SHA-256 do apksigner; a versão 59 ainda não foi construída nesse teste. O teste agora usa diretamente ApkVerifier da biblioteca apksig incluída no Android SDK, exige exatamente um certificado de assinatura, calcula SHA-256 sobre o DER e compara com o certificado exportado da chave descartável. A segunda versão deve apresentar o mesmo certificado. Não depende do texto exibido pela ferramenta. Nova execução da CI necessária; não foi feita instalação em dispositivo.

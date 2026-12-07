@@ -50,7 +50,7 @@ A tela inicial mostra apenas a semana, o treino do dia e a agenda. O painel deta
 
 Em Configurações → Treino, há três escolhas: anatômica automática (segue a figura corporal do perfil), masculina e feminina. Não são três bibliotecas diferentes: o openGym oferece duas figuras e cerca de 940 exercícios com ambas as variantes. Quando não há uma variante, mostra-se a única existente. Alterar figura não altera fichas, IDs ou histórico.
 
-A qualidade alvo é 1080 px. O build público offline continua com os arquivos originais de 180 px, sem ampliação e sem afirmar que são HD. O seletor informa a resolução efetivamente incluída. Os arquivos de alta resolução não estão no repositório público. Para um build local com um conjunto completo de arquivos WebP animados de 1080 px obtidos sob licença própria, informe o caminho absoluto antes de iniciar:
+A biblioteca original foi mantida, sem vídeos de terceiros. O build público offline continua com os arquivos originais de 180 px, sem ampliação e sem afirmar que são HD. O seletor informa a resolução efetivamente incluída. Os arquivos de alta resolução não estão no repositório público. Para um build local com um conjunto completo de arquivos WebP animados de 1080 px obtidos sob licença própria, informe o caminho absoluto antes de iniciar:
 
 ```bash
 TETEFIT_MEDIA_1080_DIR=/caminho/privado/animacoes bash scripts/build-android.sh
@@ -60,7 +60,7 @@ O script valida os cabeçalhos de todos os WebP e a verificação upstream confi
 
 ### Atualização das preferências de mídia
 
-Novos perfis começam com animações em tamanho completo. Na primeira carga de um perfil local salvo em versões anteriores, apenas a preferência de tamanho da demonstração é migrada para completa; a seleção masculina/feminina, fichas, cargas e histórico permanecem intactos. A preferência de qualidade é fixada em 1080 como alvo, com fallback explícito para os arquivos incluídos. Os testes de regressão da CI validam que o verificador de cabeçalhos rejeita mídia de 180 px, imagens estáticas e conjuntos mistos. Esses testes não comprovam a qualidade visual nem substituem testes em aparelho. A compilação pública permanece em 180 px até obter mídia licenciada.
+Novos perfis começam com animações em tamanho completo. Na primeira carga de um perfil local salvo em versões anteriores, apenas a preferência de tamanho da demonstração é migrada para completa; a seleção masculina/feminina, fichas, cargas e histórico permanecem intactos. A qualidade do build é a dos arquivos originais incluídos, sem prometer 1080 px quando não disponível. Os testes de regressão da CI validam que o verificador de cabeçalhos rejeita mídia de 180 px, imagens estáticas e conjuntos mistos. Esses testes não comprovam a qualidade visual nem substituem testes em aparelho. A compilação pública permanece em 180 px até obter mídia licenciada.
 
 ## Visual aprovado
 
@@ -77,3 +77,7 @@ O perfil ganhou cabeçalho próprio e atalhos para exercícios, histórico e age
 ### Recuperação de alarmes
 
 Horários previamente salvos são reagendados ao abrir a atividade, após atualizar o aplicativo, reiniciar o aparelho, alterar hora/fuso ou receber concessão da permissão de alarmes exatos. O áudio solicita wake lock enquanto toca; erros de restauração e reprodução são registrados no Logcat. Testes Java independentes verificam horários passados/futuros, mudança de semana e ano, horário de verão e horários inválidos. A CI não cancela uma compilação já iniciada ao receber uma atualização. Isso não comprova disparos reais: testar bloqueio de tela, notificações, volume e reinicialização no Android. O backup manual e assinatura permanente permanecem pendentes.
+
+### Retorno às demonstrações originais
+
+O Free Exercise DB with Videos foi descontinuado. O aplicativo usa exclusivamente as demonstrações originais do openGym para exercícios integrados, preservando mídia personalizada do usuário. As três opções de figura permanecem. Não há download externo de vídeos no build. O catálogo inteiro, fichas, histórico, agenda, alarmes e redesign permanecem. O suporte opcional a animações originais de maior qualidade depende de autorização própria e dos arquivos compatíveis. O build público permanece em 180 px. A integração antiga está disponível no histórico Git, não na árvore ativa. A compilação desta alteração ainda precisa ser verificada.

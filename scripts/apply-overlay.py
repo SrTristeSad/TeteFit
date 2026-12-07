@@ -22,6 +22,14 @@ def replace(path, old, new):
         raise SystemExit(f"Patch anchor missing or ambiguous: {path}: {old!r}")
     edits[p] = src.replace(old, new, 1)
 
+def restore_original(path, previous, original):
+    p = up / path
+    src = edits.get(p, p.read_text(encoding="utf-8"))
+    if src.count(previous) == 1:
+        edits[p] = src.replace(previous, original, 1)
+    elif original not in src:
+        raise SystemExit(f"Cannot restore original media code: {path}")
+
 replace("frontend/src/App.jsx", "import Home from './views/Home.jsx'", "import Home from './views/Home.jsx'\nimport { TeteWeek, TeteHome } from './views/TeteFit.jsx'")
 replace("frontend/src/App.jsx", '<Route path="/plan" element={<Plan />} />', '<Route path="/tetefit-week" element={<TeteWeek />} />\n      <Route path="/tetefit-alarms" element={<Navigate to="/tetefit-week" replace />} />\n      <Route path="/plan" element={<Plan />} />')
 replace("frontend/src/components/TabBar.jsx", "trainer: 'home' }", "trainer: 'home', 'tetefit-week': 'plan', 'tetefit-alarms': 'plan', overview: 'home' }")
@@ -45,7 +53,7 @@ replace("frontend/index.html", "#boot.fail div{max-width:340px;font:15px/1.4 -ap
 replace("frontend/index.html", "color:#0c0e12;background:#a3e635;border:0", "color:#ffffff;background:#963c65;border:0")
 replace("frontend/index.html", "  <svg viewBox=\"80 140 352 250\">\n    <ellipse cx=\"256\" cy=\"372\" rx=\"150\" ry=\"9\"/>\n    <g class=\"db\" fill=\"#a3e635\">\n      <rect class=\"bar\" x=\"80\" y=\"242\" width=\"352\" height=\"28\"/>\n      <rect class=\"pl in\" x=\"131\" y=\"169\" width=\"47\" height=\"174\"/>\n      <rect class=\"pr in\" x=\"334\" y=\"169\" width=\"47\" height=\"174\"/>\n      <rect class=\"pl outer\" x=\"80\" y=\"199\" width=\"36\" height=\"114\"/>\n      <rect class=\"pr outer\" x=\"396\" y=\"199\" width=\"36\" height=\"114\"/>\n    </g>\n  </svg>", "  <svg viewBox=\"0 0 48 48\" aria-hidden=\"true\">\n    <g fill=\"none\" stroke=\"#963c65\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      <path d=\"M24 40 7 23C-1 14 10 3 19 12l5 5 5-5c9-9 20 2 12 11Z\"/>\n      <path d=\"M9 25h9l4-7 5 13 4-6h8\"/>\n    </g>\n  </svg>")
 replace("frontend/src/App.jsx", "<Route path=\"/home\" element={<Home />} />", "<Route path=\"/home\" element={<TeteHome />} />\n      <Route path=\"/overview\" element={<Home />} />")
-replace("frontend/src/lib/anim-quality.js", "export const DEFAULT_CHOICE = 'auto'", "export const DEFAULT_CHOICE = 1080")
+restore_original("frontend/src/lib/anim-quality.js", "export const DEFAULT_CHOICE = 1080", "export const DEFAULT_CHOICE = 'auto'")
 replace("frontend/src/App.jsx", "useTourOffer(setupDone, loadTour)", "useTourOffer(false, loadTour)")
 replace("frontend/android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java", "registerPlugin(ReminderSoundPlugin.class);", "registerPlugin(ReminderSoundPlugin.class);\n        registerPlugin(TeteAlarmPlugin.class);")
 replace("frontend/android/app/src/main/AndroidManifest.xml", "    </application>", "        <receiver android:name=\".TeteAlarmPlugin$AlarmReceiver\" android:exported=\"false\">\n            <intent-filter>\n                <action android:name=\"android.intent.action.BOOT_COMPLETED\" />\n                <action android:name=\"android.intent.action.MY_PACKAGE_REPLACED\" />\n                <action android:name=\"android.intent.action.TIME_SET\" />\n                <action android:name=\"android.intent.action.TIMEZONE_CHANGED\" />\n                <action android:name=\"android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED\" />\n            </intent-filter>\n        </receiver>\n        <service android:name=\".TeteAlarmPlugin$RingService\" android:exported=\"false\" android:foregroundServiceType=\"mediaPlayback\" />\n    </application>")
@@ -56,12 +64,12 @@ replace("frontend/src/views/Settings.jsx", "import { AnimationQualityRow } from 
 replace("frontend/src/components/Animations.jsx", "const choice = packs.available ? packs.prefs.choice : (packs.prefs.choice === 'still' ? 'still' : 'builtin')", "const choice = packs.available ? 1080 : 'builtin'")
 replace("frontend/src/store/useStore.js", "s.gifSize = 'mini'", "s.gifSize = 'full'\n  s.teteFitMediaVersion = 1")
 replace("frontend/src/store/useStore.js", "if (!saved.lang) s.lang = detectedLang()\n      return s", "if (!saved.lang) s.lang = detectedLang()\n      if (saved.teteFitMediaVersion !== 1) {\n        s.gifSize = 'full'\n        s.teteFitMediaVersion = 1\n      }\n      return s")
-replace("frontend/src/lib/anim-packs.js", "choice: readChoice(v?.choice ?? DEFAULT_CHOICE), wifiOnly: v?.wifiOnly !== false, offer", "choice: 1080, wifiOnly: v?.wifiOnly !== false, offer")
-replace("frontend/src/components/Animations.jsx", "import { tourState } from '../lib/tour.js'", "import { tourState } from '../lib/tour.js'\nimport teteVideos from '../lib/tetefit-video-index.json'")
-replace("frontend/src/components/Animations.jsx", "  const packs = useAnimPacks()\n  const builtin = ex?.gif ? gifSrc(ex, figure) : null", "  const packs = useAnimPacks()\n  const mode = useStore(s => s.S.exFigure)\n  const builtin = ex?.gif ? gifSrc(ex, figure) : null\n  const video = (mode === 'male' || mode === 'female') ? teteVideos.entries?.[ex?.id]?.[mode] : null\n  if (video) return { still: false, sources: [video, ...(builtin ? [builtin] : [])] }")
-replace("frontend/src/components/Media.jsx", "  const clipSrc = useClipInMemory(clip)", "  // HD clips are local APK assets. Avoid loading hundreds of MB into the small-clip blob cache.\n  const teteHD = typeof clip === 'string' && clip.startsWith('tetefit-videos/')\n  const clipSrc = useClipInMemory(clip, MOBILE && !teteHD)")
+restore_original("frontend/src/lib/anim-packs.js", "choice: 1080, wifiOnly: v?.wifiOnly !== false, offer", "choice: readChoice(v?.choice ?? DEFAULT_CHOICE), wifiOnly: v?.wifiOnly !== false, offer")
+restore_original("frontend/src/components/Animations.jsx", "import { tourState } from '../lib/tour.js'\nimport teteVideos from '../lib/tetefit-video-index.json'", "import { tourState } from '../lib/tour.js'")
+restore_original("frontend/src/components/Animations.jsx", "  const packs = useAnimPacks()\n  const mode = useStore(s => s.S.exFigure)\n  const builtin = ex?.gif ? gifSrc(ex, figure) : null\n  const video = (mode === 'male' || mode === 'female') ? teteVideos.entries?.[ex?.id]?.[mode] : null\n  if (video) return { still: false, sources: [video, ...(builtin ? [builtin] : [])] }", "  const packs = useAnimPacks()\n  const builtin = ex?.gif ? gifSrc(ex, figure) : null")
+restore_original("frontend/src/components/Media.jsx", "  // HD clips are local APK assets. Avoid loading hundreds of MB into the small-clip blob cache.\n  const teteHD = typeof clip === 'string' && clip.startsWith('tetefit-videos/')\n  const clipSrc = useClipInMemory(clip, MOBILE && !teteHD)", "  const clipSrc = useClipInMemory(clip)")
 replace("frontend/src/components/Media.jsx", "  const [tried, setTried] = useState({ key: sourcesKey, i: 0 })", "  useEffect(() => { setFailed(null) }, [sourcesKey])\n  const [tried, setTried] = useState({ key: sourcesKey, i: 0 })")
-replace("frontend/src/components/Media.jsx", "className={'exmedia' + (compact ? ' compact' : '')", "className={'exmedia' + (teteHD ? ' tf-hd-media' : '') + (compact ? ' compact' : '')")
+restore_original("frontend/src/components/Media.jsx", "className={'exmedia' + (teteHD ? ' tf-hd-media' : '') + (compact ? ' compact' : '')", "className={'exmedia' + (compact ? ' compact' : '')")
 replace("frontend/src/components/Media.jsx", "<video ref={videoRef} className=\"catvid\" src={clipSrc}", "<video key={gif} ref={videoRef} className=\"catvid\" src={clipSrc}")
 replace("frontend/src/components/TabBar.jsx", "settings: 'home', checkin: 'home', muscles: 'library'", "settings: 'profile', checkin: 'home', muscles: 'profile'")
 replace("frontend/src/components/TabBar.jsx", "label={t('Home')}", "label=\"Início\"")

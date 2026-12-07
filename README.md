@@ -6,7 +6,7 @@ Aplicativo pessoal de academia, em português, com foco em agenda semanal, trein
 
 ## Base
 
-Adaptação de [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym), usando React e Capacitor para preservar o motor de treinamento e as notificações nativas. Código upstream AGPL-3.0; mantenha LICENSE e NOTICE originais. Mídia de exercícios tem termos próprios e não deve ser republicada independentemente.
+Adaptação de [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym), usando React e Capacitor para preservar o motor de treinamento e as notificações nativas. Código upstream AGPL-3.0; mantenha LICENSE e NOTICE originais. Catálogo e animações anatômicas originais do openGym, sem biblioteca externa de vídeos. Mídia de exercícios tem termos próprios e não deve ser republicada independentemente.
 
 ## Estado
 

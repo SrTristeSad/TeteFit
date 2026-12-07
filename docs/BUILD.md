@@ -69,3 +69,7 @@ Início, agenda e treino seguem o mockup em rosa e vinho. A imagem do treino é 
 ### Refinamento do treino
 
 Cartões de séries e repetições usam dados reais do exercício ativo e só aparecem no modo de cartões para séries comuns; movimentos temporizados, cardio e séries por lado conservam seus controles específicos. O cronômetro existente mantém todas as ações e recebe apenas o acabamento rosa/vinho. O editor de alarme recebe foco ao abrir. A ação de treino concluído prioriza o histórico mesmo em dias com múltiplas sessões. Nenhum teste físico foi realizado.
+
+### Progresso e perfil
+
+O perfil ganhou cabeçalho próprio e atalhos para exercícios, histórico e agenda, preservando a busca e todas as opções de configuração. A tela de progresso mantém os cálculos e gráficos upstream com a identidade rosa e vinho. Não foram acrescentados dados fictícios nem alterada a lógica do histórico. Validação visual em dispositivo ainda pendente.

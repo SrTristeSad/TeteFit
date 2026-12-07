@@ -191,3 +191,27 @@
 .tf-page .tf-alarm-edit { scroll-margin-bottom:96px; }
 .tf-agenda-row button:focus-visible { position:relative; z-index:1; }
 @media(max-width:360px) { .tf-set-summary>span { font-size:12px; } .tf-set-summary { gap:5px; } }
+
+/* Profile and progress complete the approved five-tab visual system. */
+.tf-profile-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 18px; }
+.tf-profile-heading .sp-root-title { margin:0 0 4px; font-weight:780; letter-spacing:-.04em; }
+.tf-profile-heading p { color:var(--label-2); font-size:14px; margin:0; }
+.tf-profile-mark { display:grid; place-items:center; width:47px; height:47px; border-radius:16px; color:var(--acc-ink); background:var(--surface-2); flex:none; font-size:25px; }
+.tf-profile-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 0 20px; }
+.tf-profile-shortcuts button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; min-height:75px; padding:8px 3px; border:1px solid var(--sep); border-radius:17px; background:var(--surface); color:var(--label); font:inherit; font-size:13px; overflow-wrap:anywhere; }
+.tf-profile-shortcuts .icn { color:var(--acc-ink); font-size:24px; }
+.tf-profile-shortcuts button:focus-visible { outline:2px solid var(--acc-ink); outline-offset:2px; }
+:root[data-theme="light"] :is(.tf-profile,.tf-settings-page,.tf-progress) :is(.sect-b,.card,.list,.kpis) { border-radius:20px; border:1px solid #efdce5; box-shadow:0 4px 16px rgba(94,35,65,.055); }
+:root[data-theme="light"] .tf-profile .sp-acct { background:linear-gradient(145deg,#fffafb,#f9e5ee); }
+:root[data-theme="light"] .tf-profile .sp-acct .lrow-t { color:#82254a; }
+:root[data-theme="light"] .tf-profile .sp-root-row .lrow-i { color:#963c65 !important; background:#f8e1eb !important; }
+.tf-progress-heading { margin-bottom:16px; }
+.tf-progress-heading h1 { font-weight:780; letter-spacing:-.04em; }
+:root[data-theme="light"] .tf-progress-heading .iconbtn { background:#f7e2eb; border-radius:14px; color:#8c244b; }
+.tf-progress .kpis { overflow:hidden; }
+.tf-progress .kpis .tile { padding:16px 11px; }
+.tf-progress .kpis .tile .v { font-weight:750; }
+:root[data-theme="light"] .tf-progress .kpis .tile .v { color:#8c244b; }
+:root[data-theme="light"] .tf-progress .kpis .tile.wide { background:#fbeaf1; }
+.tf-progress .stats-sect-h { letter-spacing:-.025em; }
+@media(max-width:360px){.tf-profile-shortcuts button{font-size:12px}.tf-progress .kpis .tile{padding-inline:8px}}

@@ -73,3 +73,7 @@ Cartões de séries e repetições usam dados reais do exercício ativo e só ap
 ### Progresso e perfil
 
 O perfil ganhou cabeçalho próprio e atalhos para exercícios, histórico e agenda, preservando a busca e todas as opções de configuração. A tela de progresso mantém os cálculos e gráficos upstream com a identidade rosa e vinho. Não foram acrescentados dados fictícios nem alterada a lógica do histórico. Validação visual em dispositivo ainda pendente.
+
+### Recuperação de alarmes
+
+Horários previamente salvos são reagendados ao abrir a atividade, após atualizar o aplicativo, reiniciar o aparelho, alterar hora/fuso ou receber concessão da permissão de alarmes exatos. O áudio solicita wake lock enquanto toca; erros de restauração e reprodução são registrados no Logcat. Testes Java independentes verificam horários passados/futuros, mudança de semana e ano, horário de verão e horários inválidos. A CI não cancela uma compilação já iniciada ao receber uma atualização. Isso não comprova disparos reais: testar bloqueio de tela, notificações, volume e reinicialização no Android. O backup manual e assinatura permanente permanecem pendentes.

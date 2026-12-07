@@ -32,20 +32,13 @@ public class TeteAlarmPlugin extends Plugin {
         PendingIntent pi = fire(c, day);
         am.cancel(pi);
         if (!valid(time) || !exact(c)) return;
-        Calendar now = Calendar.getInstance(), next = (Calendar) now.clone();
-        int delta = (day + 1 - now.get(Calendar.DAY_OF_WEEK) + 7) % 7;
-        next.add(Calendar.DATE, delta);
-        next.set(Calendar.HOUR_OF_DAY, Integer.parseInt(time.substring(0,2)));
-        next.set(Calendar.MINUTE, Integer.parseInt(time.substring(3,5)));
-        next.set(Calendar.SECOND, 0);
-        next.set(Calendar.MILLISECOND, 0);
-        if (next.getTimeInMillis() <= now.getTimeInMillis()) next.add(Calendar.DATE, 7);
-        am.setAlarmClock(new AlarmManager.AlarmClockInfo(next.getTimeInMillis(), show(c)), pi);
+        long next = WeeklyAlarmTime.next(Calendar.getInstance(), day, time);
+        am.setAlarmClock(new AlarmManager.AlarmClockInfo(next, show(c)), pi);
     }
-    private static void restore(Context c) {
+    static void restore(Context c) {
         if (!exact(c)) return;
         for (int d = 0; d < 7; d++) {
-            try { schedule(c, d, prefs(c).getString(String.valueOf(d), null)); } catch (RuntimeException ignored) {}
+            try { schedule(c, d, prefs(c).getString(String.valueOf(d), null)); } catch (RuntimeException e) { android.util.Log.w("TeteAlarm", "Could not restore day " + d, e); }
         }
     }
     @PluginMethod public void status(PluginCall call) {
@@ -86,16 +79,22 @@ public class TeteAlarmPlugin extends Plugin {
     }
     public static class AlarmReceiver extends BroadcastReceiver {
         @Override public void onReceive(Context c, Intent intent) {
-            if (!FIRE.equals(intent.getAction())) { restore(c); return; }
+            String action = intent.getAction();
+            if (!FIRE.equals(action)) {
+                if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)
+                        || Intent.ACTION_TIME_CHANGED.equals(action) || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+                        || AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED.equals(action)) restore(c);
+                return;
+            }
             int day = intent.getIntExtra("day", -1);
             if (day < 0 || day > 6) return;
             String time = prefs(c).getString(String.valueOf(day), null);
             if (!valid(time)) return;
-            try { schedule(c, day, time); } catch (RuntimeException ignored) {}
+            try { schedule(c, day, time); } catch (RuntimeException e) { android.util.Log.w("TeteAlarm", "Could not schedule next weekly alarm", e); }
             try {
                 Intent ring = new Intent(c, RingService.class);
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(ring); else c.startService(ring);
-            } catch (RuntimeException ignored) {}
+            } catch (RuntimeException e) { android.util.Log.e("TeteAlarm", "Could not start alarm sound", e); }
         }
     }
     public static class RingService extends Service {
@@ -122,11 +121,12 @@ public class TeteAlarmPlugin extends Plugin {
                     if (tone == null) tone = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
                     player = new MediaPlayer();
                     player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+                    player.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
                     player.setDataSource(this, tone); player.setLooping(true);
                     player.setOnPreparedListener(MediaPlayer::start);
                     player.setOnErrorListener((mp, what, extra) -> { stopSelf(); return true; });
                     player.prepareAsync();
-                } catch (Exception e) { stopSelf(); }
+                } catch (Exception e) { android.util.Log.e("TeteAlarm", "Could not play alarm tone", e); stopSelf(); }
             }
             handler.removeCallbacksAndMessages(null);
             handler.postDelayed(this::stopSelf, 120000);

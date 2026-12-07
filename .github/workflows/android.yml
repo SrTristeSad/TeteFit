@@ -6,12 +6,13 @@ on:
     paths:
       - 'overlay/**'
       - 'scripts/**'
+      - 'tests/**'
       - '.github/workflows/android.yml'
 permissions:
   contents: read
 concurrency:
   group: android-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -51,6 +52,9 @@ jobs:
           python3 scripts/test-media-1080.py
           node --check scripts/fetch-video-library.mjs
           node --test scripts/test-video-library.mjs
+          mkdir -p /tmp/tetefit-alarm-tests
+          javac -d /tmp/tetefit-alarm-tests overlay/frontend/android/app/src/main/java/ch/duartesantos/opengym/WeeklyAlarmTime.java tests/WeeklyAlarmTimeTest.java
+          java -cp /tmp/tetefit-alarm-tests ch.duartesantos.opengym.WeeklyAlarmTimeTest
       - name: Import pinned openGym and check overlay twice
         run: |
           bash scripts/import-upstream.sh

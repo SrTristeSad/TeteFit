@@ -213,3 +213,10 @@
 :root[data-theme="light"] .tf-progress .kpis .tile.wide { background:#fbeaf1; }
 .tf-progress .stats-sect-h { letter-spacing:-.025em; }
 @media(max-width:360px){.tf-profile-shortcuts button{font-size:12px}.tf-progress .kpis .tile{padding-inline:8px}}
+
+/* Optional live display filter: never replaces source video, controls or original media. */
+.tf-clip-filter { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff; pointer-events:none; visibility:hidden; }
+.tf-clip-filter.visible { visibility:visible; }
+.exmedia .tf-clip-quality { position:absolute; top:10px; inset-inline-end:10px; z-index:2; min-height:36px; max-width:calc(100% - 20px); padding:7px 12px; border:1px solid #ead2de; border-radius:999px; background:#fff5f8; color:#86294f; font:inherit; font-size:12px; font-weight:650; cursor:pointer; }
+.exmedia .tf-clip-quality:focus-visible { outline:2px solid #963c65; outline-offset:2px; }
+.exmedia .gifhint,.exmedia .giftoggle { z-index:2; }

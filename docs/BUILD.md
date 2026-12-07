@@ -81,3 +81,7 @@ Horários previamente salvos são reagendados ao abrir a atividade, após atuali
 ### Retorno às demonstrações originais
 
 O Free Exercise DB with Videos foi descontinuado. O aplicativo usa exclusivamente as demonstrações originais do openGym para exercícios integrados, preservando mídia personalizada do usuário. As três opções de figura permanecem. Não há download externo de vídeos no build. O catálogo inteiro, fichas, histórico, agenda, alarmes e redesign permanecem. O suporte opcional a animações originais de maior qualidade depende de autorização própria e dos arquivos compatíveis. O build público permanece em 180 px. A integração antiga está disponível no histórico Git, não na árvore ativa. A compilação desta alteração ainda precisa ser verificada.
+
+### Ampliação visual experimental
+
+Durante um treino com vídeo original de baixa resolução, o botão Melhorar imagem permite comparar a reprodução normal com um filtro Lanczos-2 em WebGL. A saída de exibição tem até 360 px, sem criar arquivos, transmitir quadros ou usar IA. A imagem original continua por baixo da camada, e a reprodução normal permanece quando o filtro é desligado, indisponível ou falha. O filtro é opt-in, apenas para demonstrações integradas em cartões de treino completos, limitado a clipes de até 240 px; mídia personalizada e clipes HD não são alterados. A resolução real da fonte continua 180 px. O ganho visual, desempenho e compatibilidade de GPU ainda precisam ser avaliados no Android. Não se trata de uma licença para distribuir animações alteradas.

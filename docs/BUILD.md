@@ -41,3 +41,7 @@ A execução 47724294464 falhou antes de importar ou compilar o código: sdkmana
 ## Atualização sem perder treinos
 
 Antes de instalar outro APK de teste, exporte um backup em Configurações → Dados e backup. Não desinstale a versão anterior sem esse arquivo. APKs de teste de runners diferentes podem ter assinaturas distintas; nesse caso o Android recusa a atualização sobre a instalação anterior. Para distribuição definitiva será necessária uma chave persistente privada, nunca armazenada neste repositório público.
+
+## Interface simplificada e alarmes semanais
+
+A tela inicial mostra apenas a semana, o treino do dia e a agenda. O painel detalhado continua acessível. Cada dia possui alarme semanal independente persistido no Android, com AlarmManager.setAlarmClock, toque padrão de alarme em loop, botão Desligar na notificação e limite de dois minutos. Reprogramação após reinício e mudança de fuso. O alarme repete mesmo se a ficha for alterada; desative-o manualmente nos dias de descanso. Respeita permissões, volume e Não Perturbe. Alarmes não integram o backup do openGym nesta versão. Imagens originais preservadas; modo estático por padrão em novos perfis. Validar em dispositivo antes de distribuição. Não há tela de despertador dedicada.

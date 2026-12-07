@@ -69,3 +69,29 @@
 :root[data-theme="light"] .tf-workout .setrow.done { background: #f7e8f1; border-radius: 10px; }
 .tf-workout .whdr-finish { min-height: 40px; }
 @media (max-width: 360px) { .tf-home-links button { padding: 10px 8px; gap: 6px; } .tf-hero-content { max-width: 85%; } .tf-hero-art { opacity: .3; } }
+
+.tf-simple .tf-header { margin-bottom: 14px; }
+.tf-simple .tf-header p { text-transform: capitalize; }
+.tf-clean-days { padding: 8px; }
+.tf-clean-days .tf-days { margin: 0; }
+.tf-clean-days .tf-day { border: 0; background: transparent; color: var(--label); min-width: 0; }
+.tf-clean-days .tf-day.current { background: #963c65; color: white; }
+.tf-flat-hero { background: #f1e1e9; color: #42283b; }
+.tf-week-line { margin: 0 0 14px; }
+.tf-week-line strong { font-size: 14px; text-align: center; }
+.tf-week-list { background: var(--surface); border: 1px solid var(--sep); border-radius: 20px; overflow: hidden; }
+.tf-agenda-row { display: grid; grid-template-columns: 50px minmax(0,1fr) 70px; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--sep); }
+.tf-agenda-row:last-child { border-bottom: 0; }
+.tf-agenda-row.current { background: var(--surface-2); }
+.tf-agenda-row button { border: 0; color: var(--label); background: transparent; min-height: 48px; }
+.tf-agenda-date { display: grid; place-content: center; text-align: center; gap: 2px; border-radius: 12px; }
+.tf-agenda-date b { font-size: 21px; }
+.tf-agenda-date span,.tf-agenda-plan small,.tf-agenda-alarm span { font-size: 12px; color: var(--label-2); }
+.tf-agenda-plan { text-align: start; display: grid; align-content: center; gap: 4px; overflow-wrap: anywhere; }
+.tf-agenda-alarm { display: grid; place-content: center; justify-items: center; gap: 3px; border-radius: 13px; }
+.tf-agenda-alarm svg { width: 21px; height: 21px; }
+.tf-agenda-alarm.on { background: var(--surface-2); color: var(--acc-ink); }
+.tf-agenda-alarm.on span { color: var(--acc-ink); font-weight: 600; }
+.tf-alarm-edit { margin-top: 14px; }
+.tf-alarm-edit h2 { text-transform: capitalize; }
+@media (prefers-reduced-motion: reduce) { .tf-simple *, .tf-workout * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

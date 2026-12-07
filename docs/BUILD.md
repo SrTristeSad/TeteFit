@@ -44,4 +44,16 @@ Antes de instalar outro APK de teste, exporte um backup em Configurações → D
 
 ## Interface simplificada e alarmes semanais
 
-A tela inicial mostra apenas a semana, o treino do dia e a agenda. O painel detalhado continua acessível. Cada dia possui alarme semanal independente persistido no Android, com AlarmManager.setAlarmClock, toque padrão de alarme em loop, botão Desligar na notificação e limite de dois minutos. Reprogramação após reinício e mudança de fuso. O alarme repete mesmo se a ficha for alterada; desative-o manualmente nos dias de descanso. Respeita permissões, volume e Não Perturbe. Alarmes não integram o backup do openGym nesta versão. Imagens originais preservadas; modo estático por padrão em novos perfis. Validar em dispositivo antes de distribuição. Não há tela de despertador dedicada.
+A tela inicial mostra apenas a semana, o treino do dia e a agenda. O painel detalhado continua acessível. Cada dia possui alarme semanal independente persistido no Android, com AlarmManager.setAlarmClock, toque padrão de alarme em loop, botão Desligar na notificação e limite de dois minutos. Reprogramação após reinício e mudança de fuso. O alarme repete mesmo se a ficha for alterada; desative-o manualmente nos dias de descanso. Respeita permissões, volume e Não Perturbe. Alarmes não integram o backup do openGym nesta versão. Animações originais restauradas; seleção anatômica automática, masculina ou feminina. Validar em dispositivo antes de distribuição. Não há tela de despertador dedicada.
+
+## Demonstrações anatômicas
+
+Em Configurações → Treino, há três escolhas: anatômica automática (segue a figura corporal do perfil), masculina e feminina. Não são três bibliotecas diferentes: o openGym oferece duas figuras e cerca de 940 exercícios com ambas as variantes. Quando não há uma variante, mostra-se a única existente. Alterar figura não altera fichas, IDs ou histórico.
+
+A qualidade alvo é 1080 px. O build público offline continua com os arquivos originais de 180 px, sem ampliação e sem afirmar que são HD. O seletor informa a resolução efetivamente incluída. Os arquivos de alta resolução não estão no repositório público. Para um build local com um conjunto completo de arquivos WebP animados de 1080 px obtidos sob licença própria, informe o caminho absoluto antes de iniciar:
+
+```bash
+TETEFIT_MEDIA_1080_DIR=/caminho/privado/animacoes bash scripts/build-android.sh
+```
+
+O script valida os cabeçalhos de todos os WebP e a verificação upstream confirma que o catálogo completo está presente no pacote. Não gerar arquivos por ampliação de 180 px, não extrair mídia do APK original, não publicar a biblioteca privada no GitHub. A verificação de dimensões não comprova origem ou qualidade visual; estas e a licença precisam ser verificadas separadamente. A licença do pacote deve permitir a distribuição no TeteFit. O conjunto 1080 ainda não foi fornecido nem compilado.

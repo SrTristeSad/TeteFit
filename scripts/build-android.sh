@@ -6,6 +6,16 @@ python3 scripts/apply-overlay.py
 cd upstream/frontend
 npm ci --no-audit --no-fund
 # Android-only sync; avoids requiring Xcode/CocoaPods on Linux or Windows.
+# A private, licensed 1080px animated WebP set may be supplied locally.
+# Never claim 1080px for the public 180px source files.
+if [[ -n "${TETEFIT_MEDIA_1080_DIR:-}" ]]; then
+  export APP_MEDIA_DIR="$(cd "$TETEFIT_MEDIA_1080_DIR" && pwd)"
+  python3 ../../scripts/verify-media-1080.py "$APP_MEDIA_DIR"
+  export VITE_CLIP_EXT=webp VITE_BUILTIN_CLIP_PX=1080
+else
+  unset APP_MEDIA_DIR VITE_CLIP_EXT VITE_BUILTIN_CLIP_PX
+  echo "Public non-commercial build: original 180px animations (1080px media not supplied)."
+fi
 VITE_MOBILE=1 npx vite build
 node scripts/check-season-clock.mjs dist
 node ../scripts/catalogue/stage-media.mjs dist

@@ -44,3 +44,28 @@
 .tf-alarm { display: grid; gap: 8px; }
 .tf-alarm input { background: var(--surface-2); color: var(--label); font-size: 30px; padding: 12px; border: 1px solid var(--sep); border-radius: 16px; max-width: 100%; }
 .tf-note { font-size: 12px !important; }
+
+/* Dashboard and training use the existing session controls, not a second data store. */
+.tf-home { margin: 12px 0 18px; }
+.tf-home-hero { position: relative; overflow: hidden; min-height: 155px; display: flex; align-items: center; }
+.tf-hero-content { position: relative; z-index: 1; max-width: 74%; }
+.tf-hero-art { position: absolute; right: 6px; bottom: 8px; width: 32%; height: auto; opacity: .8; pointer-events: none; }
+.tf-home h2 { margin: 8px 0; font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+.tf-home .tf-primary { cursor: pointer; font-size: 14px; }
+.tf-home-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.tf-home-links button { display: flex; align-items: center; gap: 10px; padding: 13px; border: 1px solid var(--sep); border-radius: 17px; color: var(--label); background: var(--surface); text-align: start; min-height: 64px; }
+.tf-home-links svg { width: 24px; height: 24px; color: var(--acc-ink); flex-shrink: 0; }
+.tf-home-links span { display: grid; gap: 3px; min-width: 0; }
+.tf-home-links small { color: var(--label-2); }
+.tf-lockup { display: inline-flex; align-items: center; gap: .25em; }
+.tf-mark { display: inline-block; }
+.tf-logo-text { color: var(--label); }
+.tf-logo-text span { color: var(--acc-ink); }
+:root[data-theme="light"] .tf-workout .whdr-bar { background: var(--bg); }
+:root[data-theme="light"] .tf-workout .wl-unit { border-radius: 18px; }
+:root[data-theme="light"] .tf-workout .wl-unit.cur { box-shadow: inset 0 0 0 1px #d9a7c1; }
+.tf-workout .wprog { border-radius: 20px; overflow: hidden; }
+.tf-workout .wprog i { background: #a34871; border-radius: 20px; }
+:root[data-theme="light"] .tf-workout .setrow.done { background: #f7e8f1; border-radius: 10px; }
+.tf-workout .whdr-finish { min-height: 40px; }
+@media (max-width: 360px) { .tf-home-links button { padding: 10px 8px; gap: 6px; } .tf-hero-content { max-width: 85%; } .tf-hero-art { opacity: .3; } }

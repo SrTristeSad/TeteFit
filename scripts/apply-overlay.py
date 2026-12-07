@@ -30,12 +30,20 @@ replace("frontend/src/components/TabBar.jsx", '<Tab active={on(\'library\')} ico
 replace("frontend/src/store/useStore.js", "s.lang = detectedLang()\n  s.langAuto = true", "s.lang = 'pt-BR'\n  s.langAuto = false\n  s.theme = 'light'\n  s.body = 'female'")
 replace("frontend/src/lib/accent.js", "export const NEW_ACCENT = 'brand'", "export const NEW_ACCENT = 'custom'")
 replace("frontend/src/store/useStore.js", "s.accent = NEW_ACCENT\n  return s", "s.accent = NEW_ACCENT\n  s.accentCustom = '#963c65'\n  return s")
+replace("frontend/src/views/Home.jsx", "import Icon from '../components/Icon.jsx'", "import Icon from '../components/Icon.jsx'\nimport TeteHomeBanner from '../components/TeteHomeBanner.jsx'")
+replace("frontend/src/views/Home.jsx", "{user ? t('Hi {0}', user.name) : 'openGym'}", "{user ? t('Hi {0}', user.name) : 'TeteFit'}")
+replace("frontend/src/views/Home.jsx", "    <TrainerNotice />", "    <TeteHomeBanner S={S} routines={todayRoutines} done={!!doneToday} splitDay={splitDay} onToday={onToday} />\n    <TrainerNotice />")
+replace("frontend/src/views/Workout.jsx", "return active ? <ActiveWorkout /> : <StartChooser />", "return <div className=\"tf-workout\">{active ? <ActiveWorkout /> : <StartChooser />}</div>")
+replace("frontend/src/views/MobileOnboarding.jsx", "{t('openGym Offline has no internet permission. Your training stays on this phone, full stop.')}", "Seus treinos, agenda e histórico ficam somente neste celular. Não é necessário criar uma conta.")
+replace("frontend/index.html", "<title>openGym</title>", "<title>TeteFit</title>")
+replace("frontend/index.html", "<meta name=\"apple-mobile-web-app-title\" content=\"openGym\">", "<meta name=\"apple-mobile-web-app-title\" content=\"TeteFit\">")
+replace("frontend/src/App.jsx", "de.dataset.theme === 'light' ? '#f2f2f7' : '#000000'", "de.dataset.theme === 'light' ? '#fff7fa' : '#000000'")
 # Keep Java namespace and custom plugin classes intact. Change only the installable app ID.
 replace("frontend/android/app/build.gradle", 'applicationId "ch.duartesantos.opengym"', 'applicationId "com.srtristesad.tetefit"')
-for name in ("main", "offline"):
+for name in ("main", "offline", "debug"):
     p = up / f"frontend/android/app/src/{name}/res/values/strings.xml"
     src = p.read_text(encoding="utf-8")
-    edits[p] = src.replace(">openGym Offline<", ">TeteFit<").replace(">openGym<", ">TeteFit<")
+    edits[p] = src.replace(">openGym Offline<", ">TeteFit<").replace(">openGym Test<", ">TeteFit Teste<").replace(">openGym<", ">TeteFit<")
 p = up / "frontend/capacitor.config.json"
 cfg = json.loads(p.read_text(encoding="utf-8"))
 cfg["appId"] = "com.srtristesad.tetefit"

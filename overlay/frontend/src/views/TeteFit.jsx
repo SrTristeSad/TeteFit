@@ -6,6 +6,7 @@ import { effectiveRoutines } from '../lib/history.js'
 import { isoOf, todayISO } from '../lib/format.js'
 import { MOBILE, syncReminder } from '../lib/mobile.js'
 import Icon from '../components/Icon.jsx'
+import { dayOverrideSheet } from '../sheets.jsx'
 import './tetefit.css'
 
 const localTZ = () => Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -57,13 +58,13 @@ export function TeteWeek() {
       <div className="tf-eyebrow">TREINO DE HOJE</div>
       <h2>{routines.map(r => r.name).join(' + ') || 'Sem treino programado'}</h2>
       <p>{logged.has(today) ? 'Você já registrou treino hoje.' : reminder.on && routines.length ? 'Lembrete às ' + reminder.time : 'Organize a sua rotina de exercícios.'}</p>
-      <button className="tf-primary" onClick={() => nav(routines.length || S.active ? '/workout' : '/plan')}>{S.active ? 'Continuar treino' : routines.length ? 'Abrir treinamento' : 'Montar treino'}</button>
+      <button className="tf-primary" onClick={() => nav(routines.length || S.active ? '/workout' : '/plan')}>{S.active ? 'Continuar treino' : routines.length ? 'Abrir treino do dia' : 'Montar treino'}</button>
     </section>
     <div className="tf-section-title"><h2>Planejamento da semana</h2><button className="tf-link" onClick={() => nav('/plan')}>Editar</button></div>
     {dates.map(d => {
       const iso = isoOf(d)
       const planned = effectiveRoutines(S, iso)
-      return <button key={iso} className={'tf-row' + (iso === today ? ' current' : '')} onClick={() => nav('/plan')}>
+      return <button key={iso} className={'tf-row' + (iso === today ? ' current' : '')} onClick={() => dayOverrideSheet(iso)}>
         <span className="tf-tile"><Icon name={planned.length ? 'dumbbell' : 'calendar'} /></span>
         <span className="tf-row-text"><strong>{dateLabel.format(d)}</strong><small>{planned.map(r => r.name).join(' + ') || 'Sem treino planejado'}</small></span>
         <span className="tf-row-end">{logged.has(iso) ? '✓' : '›'}</span>

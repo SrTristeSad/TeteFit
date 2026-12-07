@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { displaySize, nextBudget } from '../lib/tetefit-display-policy.mjs'
 
 // Display-only Lanczos-2 resampling. No frame is saved, uploaded or sent to an AI.
 const vertex = `
@@ -23,14 +24,15 @@ float kernel(float x) {
 void main() {
   vec2 point = uv * sourceSize - 0.5;
   vec2 origin = floor(point);
+  vec2 frac = point - origin;
+  vec4 wx = vec4(kernel(frac.x + 1.0), kernel(frac.x), kernel(frac.x - 1.0), kernel(frac.x - 2.0));
+  vec4 wy = vec4(kernel(frac.y + 1.0), kernel(frac.y), kernel(frac.y - 1.0), kernel(frac.y - 2.0));
   vec4 sum = vec4(0.0);
-  float total = 0.0;
-  for (int y = -1; y <= 2; ++y) {
-    for (int x = -1; x <= 2; ++x) {
-      vec2 samplePoint = origin + vec2(float(x), float(y));
-      float w = kernel(point.x - samplePoint.x) * kernel(point.y - samplePoint.y);
-      sum += texture2D(frame, (samplePoint + 0.5) / sourceSize) * w;
-      total += w;
+  float total = dot(wx, vec4(1.0)) * dot(wy, vec4(1.0));
+  for (int y = 0; y < 4; ++y) {
+    for (int x = 0; x < 4; ++x) {
+      vec2 samplePoint = origin + vec2(float(x - 1), float(y - 1));
+      sum += texture2D(frame, (samplePoint + 0.5) / sourceSize) * wx[x] * wy[y];
     }
   }
   gl_FragColor = vec4(clamp(sum.rgb / max(total, 0.0001), 0.0, 1.0), 1.0);
@@ -74,13 +76,13 @@ function renderer(canvas) {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
     gl.uniform1i(gl.getUniformLocation(program, 'frame'), 0)
     const size = gl.getUniformLocation(program, 'sourceSize')
-    return { draw(video) {
+    return { draw(video, limit) {
       const w = video.videoWidth, h = video.videoHeight
       if (!w || !h || video.readyState < 2) return false
       // Only enhance low-resolution clips, cap the backing buffer at 360 px.
-      if (Math.max(w, h) > 240) throw new Error('Original already higher resolution')
-      const scale = 360 / Math.max(w, h)
-      const ow = Math.round(w * scale), oh = Math.round(h * scale)
+      const dimensions = displaySize(w, h, limit)
+      if (!dimensions) throw new Error('Original already higher resolution or invalid')
+      const { width: ow, height: oh } = dimensions
       if (canvas.width !== ow || canvas.height !== oh) { canvas.width = ow; canvas.height = oh }
       gl.viewport(0, 0, ow, oh)
       gl.uniform2f(size, w, h)
@@ -99,20 +101,28 @@ export default function TeteClipEnhancer({ videoRef, source }) {
   useEffect(() => {
     if (!enabled) { setState('original'); return }
     const canvas = canvasRef.current, video = videoRef.current
-    if (!canvas || !video || typeof video.requestVideoFrameCallback !== 'function') {
+    if (!canvas || !video || typeof video.requestVideoFrameCallback !== 'function' || typeof video.cancelVideoFrameCallback !== 'function') {
       setState('unavailable'); return
     }
-    let engine, stopped = false, frameId = null
+    let engine, stopped = false, frameId = null, visible = true, observer = null
+    let budget = { limit: 360, slow: 0 }, lastState = 'loading'
+    const report = next => { if (lastState !== next) { lastState = next; setState(next) } }
     const stop = () => {
       stopped = true
       if (frameId !== null) video.cancelVideoFrameCallback(frameId)
       frameId = null
       engine?.dispose(); engine = null
     }
-    const failed = () => { stop(); setState('unavailable') }
+    const failed = () => { stop(); report('unavailable') }
     const draw = () => {
-      if (stopped || document.hidden) return
-      try { if (engine.draw(video)) setState('enhanced') } catch { failed() }
+      if (stopped || !engine || document.hidden || !visible) return
+      try {
+        const start = performance.now()
+        if (!engine.draw(video, budget.limit)) return
+        budget = nextBudget(budget, performance.now() - start)
+        if (!budget.limit) { stop(); report('slow'); return }
+        report(budget.limit === 270 ? 'light' : 'enhanced')
+      } catch { failed() }
     }
     const tick = () => {
       frameId = null
@@ -125,6 +135,13 @@ export default function TeteClipEnhancer({ videoRef, source }) {
     video.addEventListener('loadeddata', draw)
     video.addEventListener('seeked', draw)
     document.addEventListener('visibilitychange', draw)
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(entries => {
+        visible = entries.some(entry => entry.isIntersecting)
+        if (visible) draw()
+      })
+      observer.observe(video)
+    }
     try {
       setState('loading')
       engine = renderer(canvas)
@@ -133,6 +150,7 @@ export default function TeteClipEnhancer({ videoRef, source }) {
     } catch { failed() }
     return () => {
       stop()
+      observer?.disconnect()
       canvas.removeEventListener('webglcontextlost', lost)
       video.removeEventListener('loadeddata', draw)
       video.removeEventListener('seeked', draw)
@@ -140,10 +158,10 @@ export default function TeteClipEnhancer({ videoRef, source }) {
     }
   }, [enabled, source, videoRef])
   return <>
-    <canvas ref={canvasRef} className={'tf-clip-filter' + (enabled && state === 'enhanced' ? ' visible' : '')} aria-hidden="true"/>
+    <canvas ref={canvasRef} className={'tf-clip-filter' + (enabled && (state === 'enhanced' || state === 'light') ? ' visible' : '')} aria-hidden="true"/>
     <button type="button" className="tf-clip-quality" aria-pressed={enabled && state === 'enhanced'}
       onClick={e => { e.stopPropagation(); setEnabled(v => !v) }}>
-      {!enabled ? 'Melhorar imagem' : state === 'enhanced' ? 'Ver original' : state === 'loading' ? 'Original · preparando' : 'Filtro indisponível · original'}
+      {!enabled ? 'Melhorar imagem' : state === 'enhanced' ? 'Ver original' : state === 'light' ? 'Filtro leve · ver original' : state === 'slow' ? 'Celular lento · original' : state === 'loading' ? 'Original · preparando' : 'Filtro indisponível · original'}
     </button>
   </>
 }

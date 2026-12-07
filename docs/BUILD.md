@@ -85,3 +85,7 @@ O Free Exercise DB with Videos foi descontinuado. O aplicativo usa exclusivament
 ### Ampliação visual experimental
 
 Durante um treino com vídeo original de baixa resolução, o botão Melhorar imagem permite comparar a reprodução normal com um filtro Lanczos-2 em WebGL. A saída de exibição tem até 360 px, sem criar arquivos, transmitir quadros ou usar IA. A imagem original continua por baixo da camada, e a reprodução normal permanece quando o filtro é desligado, indisponível ou falha. O filtro é opt-in, apenas para demonstrações integradas em cartões de treino completos, limitado a clipes de até 240 px; mídia personalizada e clipes HD não são alterados. A resolução real da fonte continua 180 px. O ganho visual, desempenho e compatibilidade de GPU ainda precisam ser avaliados no Android. Não se trata de uma licença para distribuir animações alteradas.
+
+### Proteção de desempenho do filtro
+
+O Lanczos-2 calcula oito pesos por fragmento em vez de recalculá-los a cada amostra. A reprodução original continua quando o filtro falha. Cinco submissões consecutivas de desenho acima de 20 ms reduzem a saída de 360 para 270 px; cinco novas submissões lentas desativam o filtro. A medida é de tempo CPU de submissão e não mede diretamente a execução GPU. A camada deixa de desenhar quando o vídeo está fora da tela ou o documento oculto. Testes Node com dimensões e tempos sintéticos cobrem a política de redução, sem processar imagens do catálogo. O ganho visual e o desempenho real ainda requerem teste físico.

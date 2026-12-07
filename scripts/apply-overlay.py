@@ -116,9 +116,11 @@ replace("frontend/src/components/backup-restore.js", "const conflict = await imp
 replace("frontend/src/components/backup-restore.js", "subtitle: conflict.device\n        ?", "subtitle: (conflict.device\n        ?")
 replace("frontend/src/components/backup-restore.js", "          : 'The server has {0} workouts that are not in this backup, logged since it was made or on another device. Replacing deletes them.', n),", "          : 'The server has {0} workouts that are not in this backup, logged since it was made or on another device. Replacing deletes them.', n)) + alarmNotice,")
 replace("frontend/src/components/backup-restore.js", "message: t('This replaces all current data with the backup file.'),", "message: t('This replaces all current data with the backup file.') + alarmNotice,")
+replace("frontend/android/settings.gradle", "if (file('wear/build.gradle').exists() || file('wear/build.gradle.kts').exists()) {", "if (!providers.gradleProperty('tetefitPhoneOnly').isPresent() && (file('wear/build.gradle').exists() || file('wear/build.gradle.kts').exists())) {")
+replace("frontend/android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java", "    @Override\n    protected void onNewIntent(Intent intent) {", "    @Override\n    public void onResume() {\n        super.onResume();\n        TeteAlarmPlugin.resumeIfPending(this);\n    }\n\n    @Override\n    protected void onNewIntent(Intent intent) {")
 # Keep Java namespace and custom plugin classes intact. Change only the installable app ID.
 replace("frontend/android/app/build.gradle", 'applicationId "ch.duartesantos.opengym"', 'applicationId "com.srtristesad.tetefit"')
-migrate("frontend/android/app/build.gradle", "        versionCode 57", "        versionCode = project.providers.gradleProperty(\"tetefitVersionCode\").getOrElse(\"57\").toInteger()", "        versionCode (project.findProperty(\"tetefitVersionCode\") ?: \"57\").toInteger()")
+migrate("frontend/android/app/build.gradle", "        versionCode 57", "        versionCode 57\n        if (project.hasProperty(\"tetefitVersionCode\")) {\n            versionCode = project.property(\"tetefitVersionCode\").toString().toInteger()\n        }", "        versionCode = project.providers.gradleProperty(\"tetefitVersionCode\").getOrElse(\"57\").toInteger()", "        versionCode (project.findProperty(\"tetefitVersionCode\") ?: \"57\").toInteger()")
 for name in ("main", "offline", "debug"):
     p = up / f"frontend/android/app/src/{name}/res/values/strings.xml"
     src = p.read_text(encoding="utf-8")

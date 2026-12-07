@@ -112,10 +112,11 @@ export function TeteWeek() {
     try {
       let permission = await LocalNotifications.checkPermissions()
       if (permission.display !== 'granted') permission = await LocalNotifications.requestPermissions()
-      if (permission.display !== 'granted') { setStatus('Autorize notificações nos ajustes do Android.'); return }
+      if (permission.display !== 'granted') { setStatus('Autorize notificações nos ajustes do Android.'); await Alarm.openNotificationPermission(); return }
       const r = await Alarm.status()
       if (!r.exact) { await Alarm.openPermission(); return }
       await refresh()
+      setStatus('Permissões verificadas. Confira os horários na agenda.')
     } catch { setStatus('Não foi possível ativar os alarmes restaurados.') }
   }
   const dates = datesFor(offset)

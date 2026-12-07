@@ -43,9 +43,9 @@ node --input-type=module -e "import {checkCopy} from './scripts/check-mobile-bun
 cd android
 # Use upstream's offline flavour: Android removes INTERNET permission.
 if [[ "$mode" == release ]]; then
-  bash gradlew :app:assembleOfflineRelease "-PtetefitVersionCode=$TETEFIT_VERSION_CODE"
+  bash gradlew -PtetefitPhoneOnly=true :app:assembleOfflineRelease "-PtetefitVersionCode=$TETEFIT_VERSION_CODE"
 else
-  bash gradlew :app:assembleOfflineDebug
+  bash gradlew -PtetefitPhoneOnly=true :app:assembleOfflineDebug
 fi
 cd ../../..
 mkdir -p dist

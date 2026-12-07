@@ -56,6 +56,19 @@ public class TeteAlarmPlugin extends Plugin {
             android.util.Log.w("TeteAlarm", "Could not restore weekly alarms", e);
         }
     }
+    // Called on foreground return, including the Android permissions screens. Do not
+    // reschedule a healthy schedule every time the user switches apps.
+    static void resumeIfPending(Context c) {
+        if (!hasAlarms(c)) {
+            if (prefs(c).getBoolean(PENDING, false)) prefs(c).edit().remove(PENDING).apply();
+            return;
+        }
+        if (!canRing(c)) {
+            prefs(c).edit().putBoolean(PENDING, true).apply();
+        } else if (prefs(c).getBoolean(PENDING, false)) {
+            restore(c);
+        }
+    }
     @PluginMethod public void replaceWeekly(PluginCall call) {
         JSObject requested = call.getObject("alarms");
         if (requested == null) { call.reject("Invalid weekly alarms"); return; }
@@ -97,7 +110,7 @@ public class TeteAlarmPlugin extends Plugin {
     }
     @PluginMethod public void status(PluginCall call) {
         Context c = getContext();
-        if (prefs(c).getBoolean(PENDING, false) && canRing(c)) restore(c);
+        resumeIfPending(c);
         JSObject result = new JSObject(), alarms = new JSObject();
         for (int d = 0; d < 7; d++) {
             String t = prefs(c).getString(String.valueOf(d), null);
@@ -105,6 +118,20 @@ public class TeteAlarmPlugin extends Plugin {
         }
         result.put("alarms", alarms); result.put("exact", exact(c)); result.put("notifications", notifications(c));
         result.put("pending", prefs(c).getBoolean(PENDING, false)); call.resolve(result);
+    }
+    @PluginMethod public void openNotificationPermission(PluginCall call) {
+        try {
+            Intent intent;
+            if (Build.VERSION.SDK_INT >= 26) {
+                intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, getContext().getPackageName());
+            } else {
+                intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getContext().getPackageName()));
+            }
+            getActivity().startActivity(intent);
+            call.resolve();
+        } catch (RuntimeException e) { call.reject("Notification settings unavailable", e); }
     }
     @PluginMethod public void openPermission(PluginCall call) {
         try {
@@ -124,6 +151,7 @@ public class TeteAlarmPlugin extends Plugin {
             if (enabled) edit.putString(key, time); else edit.remove(key);
             if (!edit.commit()) throw new IllegalStateException("Alarm storage unavailable");
             schedule(c, day, enabled ? time : null);
+            resumeIfPending(c);
             call.resolve();
         } catch (RuntimeException e) {
             SharedPreferences.Editor rollback = prefs(c).edit();
@@ -145,8 +173,15 @@ public class TeteAlarmPlugin extends Plugin {
             int day = intent.getIntExtra("day", -1);
             if (day < 0 || day > 6) return;
             String time = prefs(c).getString(String.valueOf(day), null);
-            if (!valid(time) || !canRing(c)) return;
-            try { schedule(c, day, time); } catch (RuntimeException e) { android.util.Log.w("TeteAlarm", "Could not schedule next weekly alarm", e); }
+            if (!valid(time)) return;
+            if (!canRing(c)) {
+                prefs(c).edit().putBoolean(PENDING, true).apply();
+                return;
+            }
+            try { schedule(c, day, time); } catch (RuntimeException e) {
+                prefs(c).edit().putBoolean(PENDING, true).apply();
+                android.util.Log.w("TeteAlarm", "Could not schedule next weekly alarm", e);
+            }
             try {
                 Intent ring = new Intent(c, RingService.class);
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(ring); else c.startService(ring);

@@ -121,3 +121,7 @@ Após gerar e publicar somente o APK debug, a CI executa um teste do fluxo relea
 ### Verificação criptográfica do certificado release
 
 A CI 47821764137 compilou e assinou o APK release versão 58 e passou na verificação de pacote, versão, alinhamento e permissões. Falhou depois, na extração textual da impressão SHA-256 do apksigner; a versão 59 ainda não foi construída nesse teste. O teste agora usa diretamente ApkVerifier da biblioteca apksig incluída no Android SDK, exige exatamente um certificado de assinatura, calcula SHA-256 sobre o DER e compara com o certificado exportado da chave descartável. A segunda versão deve apresentar o mesmo certificado. Não depende do texto exibido pela ferramenta. Nova execução da CI necessária; não foi feita instalação em dispositivo.
+
+### Teste de inicialização em emulador Android
+
+A CI 47822712558 aprovou compilação debug e release e comparação criptográfica das versões 58 e 59. Um segundo job agora instala exclusivamente o APK experimental em emulador Android 35 novo, desliga Wi-Fi e dados, abre MainActivity e verifica que a tela inicial offline aparece, o processo permanece ativo e não há crash do pacote. Captura tela, hierarquia de UI e logs para diagnóstico. O teste recusa instalação em aparelhos físicos ou em emulador que já contém o pacote. O job ainda não foi executado nesta revisão. Veja DEVICE-QA.md para testes manuais.

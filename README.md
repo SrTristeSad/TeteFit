@@ -2,7 +2,7 @@
 
 Seu treino, seu ritmo, sua evolução.
 
-Aplicativo pessoal de academia, em português, com foco em agenda semanal, treino guiado, histórico e lembretes locais. Sem conta obrigatória ou servidor.
+Aplicativo pessoal de treino em casa, em português, com foco em agenda semanal, treino guiado, histórico e lembretes locais. Sem conta obrigatória ou servidor.
 
 ## Base
 
@@ -10,4 +10,8 @@ Adaptação de [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym)
 
 ## Estado
 
-Projeto em desenvolvimento. O APK e os alarmes ainda não foram validados em dispositivo.
+Compilações debug e release e assinatura de duas versões aprovadas na CI 47822712558. Teste de inicialização em emulador preparado; alarmes e qualidade visual ainda precisam de validação em aparelho físico.
+
+- [Instalação definitiva](docs/RELEASE.md)
+- [Roteiro de testes no aparelho](docs/DEVICE-QA.md)
+- [Compilação e desenvolvimento](docs/BUILD.md)

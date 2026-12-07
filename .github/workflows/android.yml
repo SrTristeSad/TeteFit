@@ -68,3 +68,46 @@ jobs:
           retention-days: 14
       - name: Verify private release signing with disposable key
         run: bash scripts/test-release-signing.sh
+  android-startup:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: TeteFit-Android-debug
+          path: dist
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Prepare fresh Android emulator
+        run: |
+          test -e /dev/kvm
+          sudo chmod 666 /dev/kvm
+          sdkmanager "emulator" "build-tools;36.0.0" "system-images;android-35;google_apis;x86_64"
+          echo no | avdmanager create avd --force -n tetefit-ci -k "system-images;android-35;google_apis;x86_64"
+      - name: Boot emulator and check offline startup
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          mkdir -p android-startup-report
+          "$ANDROID_HOME/emulator/emulator" -avd tetefit-ci -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > android-startup-report/emulator.txt 2>&1 &
+          trap 'adb -s "$ANDROID_SERIAL" emu kill || true' EXIT
+          timeout 180s adb -s "$ANDROID_SERIAL" wait-for-device
+          timeout 300s bash -c 'until [[ "$(adb -s "$ANDROID_SERIAL" shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          bash scripts/test-android-startup.sh dist/TeteFit-debug.apk android-startup-report
+      - name: Upload emulator diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TeteFit-Android-startup-report
+          path: android-startup-report/
+          if-no-files-found: ignore
+          retention-days: 7

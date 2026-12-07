@@ -57,6 +57,8 @@ replace("frontend/src/components/Animations.jsx", "const choice = packs.availabl
 replace("frontend/src/store/useStore.js", "s.gifSize = 'mini'", "s.gifSize = 'full'\n  s.teteFitMediaVersion = 1")
 replace("frontend/src/store/useStore.js", "if (!saved.lang) s.lang = detectedLang()\n      return s", "if (!saved.lang) s.lang = detectedLang()\n      if (saved.teteFitMediaVersion !== 1) {\n        s.gifSize = 'full'\n        s.teteFitMediaVersion = 1\n      }\n      return s")
 replace("frontend/src/lib/anim-packs.js", "choice: readChoice(v?.choice ?? DEFAULT_CHOICE), wifiOnly: v?.wifiOnly !== false, offer", "choice: 1080, wifiOnly: v?.wifiOnly !== false, offer")
+replace("frontend/src/components/Animations.jsx", "import { tourState } from '../lib/tour.js'", "import { tourState } from '../lib/tour.js'\nimport teteVideos from '../lib/tetefit-video-index.json'")
+replace("frontend/src/components/Animations.jsx", "  const packs = useAnimPacks()\n  const builtin = ex?.gif ? gifSrc(ex, figure) : null", "  const packs = useAnimPacks()\n  const mode = useStore(s => s.S.exFigure)\n  const builtin = ex?.gif ? gifSrc(ex, figure) : null\n  const video = (mode === 'male' || mode === 'female') ? teteVideos.entries?.[ex?.id]?.[mode] : null\n  if (video) return { still: false, sources: [video, ...(builtin ? [builtin] : [])] }")
 # Keep Java namespace and custom plugin classes intact. Change only the installable app ID.
 replace("frontend/android/app/build.gradle", 'applicationId "ch.duartesantos.opengym"', 'applicationId "com.srtristesad.tetefit"')
 for name in ("main", "offline", "debug"):

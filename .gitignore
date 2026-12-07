@@ -3,3 +3,7 @@
 *.apk
 *.jks
 *.keystore
+
+# Private video media and mapping files
+private-media/
+free-exercise-db-with-videos/

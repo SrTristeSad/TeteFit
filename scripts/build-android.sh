@@ -16,9 +16,15 @@ else
   unset APP_MEDIA_DIR VITE_CLIP_EXT VITE_BUILTIN_CLIP_PX
   echo "Public non-commercial build: original 180px animations (1080px media not supplied)."
 fi
+# The optional video source must be a local copy with separately confirmed media rights.
+# The public build remains offline and contains no remote URLs.
+node ../../scripts/prepare-video-library.mjs "$PWD" "${TETEFIT_VIDEO_DIR:-}" "${TETEFIT_VIDEO_MAP:-}"
 VITE_MOBILE=1 npx vite build
 node scripts/check-season-clock.mjs dist
 node ../scripts/catalogue/stage-media.mjs dist
+if [[ -n "${TETEFIT_VIDEO_DIR:-}" ]]; then
+  node ../../scripts/stage-video-library.mjs "$PWD" "$TETEFIT_VIDEO_DIR"
+fi
 npx cap sync android
 # Check only the Android bundle; do not require a synced iOS project.
 node --input-type=module -e "import {checkCopy} from './scripts/check-mobile-bundle.mjs'; import {checkAppMedia,loadCatalogue} from './scripts/check-app-media.mjs'; const dirs=['dist','android/app/src/main/assets/public']; const db=await loadCatalogue(); const errors=dirs.flatMap(d=>[...checkCopy(d),...checkAppMedia(d,db)]); if(errors.length){console.error(errors.join('\\n'));process.exit(1)}"

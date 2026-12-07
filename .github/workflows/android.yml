@@ -49,6 +49,7 @@ jobs:
           for script in scripts/*.sh; do bash -n "$script"; done
           python3 -m py_compile scripts/apply-overlay.py scripts/verify-media-1080.py scripts/verify-video-apk.py
           python3 scripts/test-media-1080.py
+          node --check scripts/fetch-video-library.mjs
           node --test scripts/test-video-library.mjs
       - name: Import pinned openGym and check overlay twice
         run: |

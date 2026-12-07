@@ -28,3 +28,14 @@ A autorização dos vídeos e o primeiro build com o conjunto HD ainda estão pe
 ## Verificação da reprodução e do pacote
 
 O player de HD usa a proporção original 16:9 e o URL local do APK, sem carregar esses vídeos grandes no cache de pequenos clipes. Quando a fonte muda, uma falha anterior é limpa. O verificador compara os arquivos referenciados no índice com o diretório dist, os assets Android sincronizados e o APK final. A CI também gera um vídeo sintético Full HD com FFmpeg para testar o caminho de importação e a rejeição de associações por ID/equipamento incorretos; esse vídeo não é distribuído no APK. Testes reais de reprodução e de fluidez em um telefone ainda são necessários. A fonte externa continua opcional e nenhum vídeo de terceiros foi incorporado no build público.
+
+## Download seletivo para uso local
+
+A ferramenta usa os links de download publicados no README do fornecedor e a revisão fixa já auditada. Requer Node 22, Git e FFmpeg. Executar a partir da raiz do TeteFit:
+
+```bash
+node scripts/fetch-video-library.mjs --plan private-media/free-exercise-db-with-videos
+node scripts/fetch-video-library.mjs --download private-media/free-exercise-db-with-videos
+```
+
+O plano baixa somente os metadados e gera DOWNLOAD-PLAN.json. O download usa até três transferências simultâneas, aceita apenas o host e os caminhos publicados pela fonte, salva primeiro em arquivo temporário, valida resolução e codec, reaproveita arquivos válidos e registra tamanho e SHA-256. Em caso de falha, repetir o comando. Os hashes documentam a cópia baixada, não comprovam autenticidade ou licença. Nenhum vídeo é baixado pela CI, nem publicado automaticamente. O script não cria VIDEO-LICENSE.txt, pois não pode conceder direitos de mídia. A confirmação da licença continua necessária para empacotar/distribuir os vídeos; para uso pessoal local, respeite os termos da fonte. Os downloads reais ainda não foram executados nem verificados.

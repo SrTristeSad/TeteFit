@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { displaySize, nextBudget, initialBudget } from '../lib/tetefit-display-policy.mjs'
+import { displaySize, nextBudget, initialBudget, canScheduleFrame } from '../lib/tetefit-display-policy.mjs'
 import { useDisplayMode, setDisplayMode } from '../lib/tetefit-display-preference.js'
 
 // Display-only Lanczos-2 resampling. No frame is saved, uploaded or sent to an AI.
@@ -109,10 +109,13 @@ export default function TeteClipEnhancer({ videoRef, source }) {
     let engine, stopped = false, frameId = null, visible = true, observer = null
     let budget = initialBudget(mode), lastState = 'loading'
     const report = next => { if (lastState !== next) { lastState = next; setState(next) } }
-    const stop = () => {
-      stopped = true
+    const cancel = () => {
       if (frameId !== null) video.cancelVideoFrameCallback(frameId)
       frameId = null
+    }
+    const stop = () => {
+      stopped = true
+      cancel()
       engine?.dispose(); engine = null
     }
     const failed = () => { stop(); report('unavailable') }
@@ -126,37 +129,49 @@ export default function TeteClipEnhancer({ videoRef, source }) {
         report(budget.limit === 270 ? 'light' : 'enhanced')
       } catch { failed() }
     }
+    const schedule = () => {
+      if (canScheduleFrame({ stopped, ready: !!engine, visible, hidden: document.hidden, paused: video.paused, pending: frameId !== null })) {
+        frameId = video.requestVideoFrameCallback(tick)
+      }
+    }
     const tick = () => {
       frameId = null
       if (stopped) return
       draw()
-      if (!stopped) frameId = video.requestVideoFrameCallback(tick)
+      schedule()
     }
-    const lost = e => { e.preventDefault(); failed() }
+    const refresh = () => {
+      if (stopped) return
+      if (document.hidden || !visible) { cancel(); return }
+      // Redraw a paused frame on a seek or resume, without starting playback.
+      draw()
+      if (video.paused) cancel()
+      else schedule()
+    }
+    const lost = () => { failed() }
     canvas.addEventListener('webglcontextlost', lost)
-    video.addEventListener('loadeddata', draw)
-    video.addEventListener('seeked', draw)
-    document.addEventListener('visibilitychange', draw)
+    const events = ['loadeddata', 'seeked', 'play', 'pause']
+    for (const event of events) video.addEventListener(event, refresh)
+    document.addEventListener('visibilitychange', refresh)
     if (typeof IntersectionObserver !== 'undefined') {
+      visible = false
       observer = new IntersectionObserver(entries => {
         visible = entries.some(entry => entry.isIntersecting)
-        if (visible) draw()
+        refresh()
       })
       observer.observe(video)
     }
     try {
       setState('loading')
       engine = renderer(canvas)
-      draw()
-      if (!stopped) frameId = video.requestVideoFrameCallback(tick)
+      refresh()
     } catch { failed() }
     return () => {
       stop()
       observer?.disconnect()
       canvas.removeEventListener('webglcontextlost', lost)
-      video.removeEventListener('loadeddata', draw)
-      video.removeEventListener('seeked', draw)
-      document.removeEventListener('visibilitychange', draw)
+      for (const event of events) video.removeEventListener(event, refresh)
+      document.removeEventListener('visibilitychange', refresh)
     }
   }, [mode, enabled, source, videoRef])
   return <>

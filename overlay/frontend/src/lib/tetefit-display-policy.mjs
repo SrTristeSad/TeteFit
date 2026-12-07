@@ -19,3 +19,8 @@ export function normalizeDisplayMode(value) {
 export function initialBudget(mode) {
   return { limit: normalizeDisplayMode(mode) === 'light' ? 270 : normalizeDisplayMode(mode) === 'auto' ? 360 : 0, slow: 0 }
 }
+
+// Schedule only while a visible playing video has a usable renderer and no pending callback.
+export function canScheduleFrame({ stopped, ready, visible, hidden, paused, pending }) {
+  return !stopped && ready && visible && !hidden && !paused && !pending
+}

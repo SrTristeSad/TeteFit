@@ -93,3 +93,7 @@ O Lanczos-2 calcula oito pesos por fragmento em vez de recalculá-los a cada amo
 ### Preferência de exibição por aparelho
 
 Configurações → Treino → Demonstração dos exercícios oferece Original (padrão), Melhorada (360 px com redução adaptativa) e Leve (270 px). A preferência fica no armazenamento local do aparelho, sem sincronização nem mudança de perfil, e é compartilhada pelo botão no cartão. Falhas preservam a animação original. Para evitar vários contextos WebGL simultâneos em uma lista longa, o filtro foi limitado ao cartão de exercício individual, excluindo listas, superséries compactas, clipes HD e mídia personalizada. O modo escolhido não cria uma fonte HD. Testes Node cobrem normalização e orçamento inicial; GPU e aparência real ainda não foram validadas em dispositivo.
+
+### Ciclo de reprodução do filtro
+
+A camada WebGL cancela callbacks pendentes quando o vídeo é pausado, sai da tela ou o aplicativo é ocultado. Ao voltar, redesenha o quadro visível e continua apenas se o vídeo estiver em reprodução. A prévia de deslize não inicia outro filtro. A troca de mídia local usa a URL vinculada ao exercício atual, evitando apresentar a demonstração anterior enquanto carrega. Chaves React do vídeo e da camada de filtro são distintas. Testes Node verificam quando o agendamento é permitido, mas não substituem testes de reprodução no Android. Nenhum arquivo de animação foi modificado.

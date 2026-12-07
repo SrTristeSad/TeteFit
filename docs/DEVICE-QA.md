@@ -19,3 +19,5 @@ Antes de atualizar ou desinstalar, exporte backup JSON e, quando houver mídia p
 ## Critério para finalizar
 
 Anotar aparelho, versão Android, commit, versão do APK, resultado e reprodução de qualquer falha. O teste de emulador verifica apenas instalação e tela inicial offline, não confirma toque com tela bloqueada, qualidade da GPU ou migração de dados reais.
+
+Nota: a CI 47831281734 aprovou os builds, mas o AVD não iniciou; o aplicativo ainda não foi testado nesse emulador. O ambiente de boot foi corrigido para a próxima execução.

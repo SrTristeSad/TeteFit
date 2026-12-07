@@ -72,6 +72,8 @@ jobs:
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      ANDROID_AVD_HOME: ${{ runner.temp }}/tetefit-avd
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,17 +94,20 @@ jobs:
           test -e /dev/kvm
           sudo chmod 666 /dev/kvm
           sdkmanager "emulator" "build-tools;36.0.0" "system-images;android-35;google_apis;x86_64"
-          echo no | avdmanager create avd --force -n tetefit-ci -k "system-images;android-35;google_apis;x86_64"
+          mkdir -p "$ANDROID_AVD_HOME" android-startup-report
+          printf 'no\n' | avdmanager create avd --force -n tetefit-ci --path "$ANDROID_AVD_HOME/tetefit-ci.avd" -k "system-images;android-35;google_apis;x86_64"
+          # Both avdmanager and emulator must resolve the same AVD registry.
+          if [[ ! -f "$ANDROID_AVD_HOME/tetefit-ci.ini" ]]; then
+            test -f "$ANDROID_AVD_HOME/tetefit-ci.avd/config.ini"
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/tetefit-ci.avd" > "$ANDROID_AVD_HOME/tetefit-ci.ini"
+          fi
+          test -f "$ANDROID_AVD_HOME/tetefit-ci.avd/config.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee android-startup-report/avds.txt
+          grep -Fxq tetefit-ci android-startup-report/avds.txt
       - name: Boot emulator and check offline startup
         env:
           ANDROID_SERIAL: emulator-5554
-        run: |
-          mkdir -p android-startup-report
-          "$ANDROID_HOME/emulator/emulator" -avd tetefit-ci -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > android-startup-report/emulator.txt 2>&1 &
-          trap 'adb -s "$ANDROID_SERIAL" emu kill || true' EXIT
-          timeout 180s adb -s "$ANDROID_SERIAL" wait-for-device
-          timeout 300s bash -c 'until [[ "$(adb -s "$ANDROID_SERIAL" shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
-          bash scripts/test-android-startup.sh dist/TeteFit-debug.apk android-startup-report
+        run: bash scripts/boot-ci-emulator.sh
       - name: Upload emulator diagnostic report
         if: always()
         uses: actions/upload-artifact@v4

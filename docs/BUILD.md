@@ -125,3 +125,7 @@ A CI 47821764137 compilou e assinou o APK release versão 58 e passou na verific
 ### Teste de inicialização em emulador Android
 
 A CI 47822712558 aprovou compilação debug e release e comparação criptográfica das versões 58 e 59. Um segundo job agora instala exclusivamente o APK experimental em emulador Android 35 novo, desliga Wi-Fi e dados, abre MainActivity e verifica que a tela inicial offline aparece, o processo permanece ativo e não há crash do pacote. Captura tela, hierarquia de UI e logs para diagnóstico. O teste recusa instalação em aparelhos físicos ou em emulador que já contém o pacote. O job ainda não foi executado nesta revisão. Veja DEVICE-QA.md para testes manuais.
+
+### Correção do ambiente de emulação
+
+A CI 47831281734 compilou e assinou os APKs, mas o emulador não iniciou. O relatório `emulator.txt` confirma `Unknown AVD name [tetefit-ci]`: não havia registro do dispositivo no diretório consultado pelo emulador. O job agora define ANDROID_AVD_HOME de forma explícita e compartilhada, cria o dispositivo em caminho conhecido, verifica o registro e a configuração antes de iniciar e registra a lista de AVDs. O novo script de boot monitora o processo e exibe erros no log caso ele termine antes da inicialização. O teste de aplicativo não foi alcançado na execução anterior; nova validação pendente.

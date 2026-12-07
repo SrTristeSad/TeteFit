@@ -7,3 +7,7 @@
 # Private video media and mapping files
 private-media/
 free-exercise-db-with-videos/
+
+*.p12
+*.pfx
+/signing/

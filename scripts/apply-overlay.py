@@ -105,6 +105,7 @@ replace("frontend/src/views/Workout.jsx", "function ExerciseBlock({ entryIdx, co
 replace("frontend/src/views/Workout.jsx", ") : <ExerciseBlock entryIdx={adjacent[0]}", ") : <ExerciseBlock entryIdx={adjacent[0]} tetePreview")
 # Keep Java namespace and custom plugin classes intact. Change only the installable app ID.
 replace("frontend/android/app/build.gradle", 'applicationId "ch.duartesantos.opengym"', 'applicationId "com.srtristesad.tetefit"')
+replace("frontend/android/app/build.gradle", "        versionCode 57", "        versionCode (project.findProperty(\"tetefitVersionCode\") ?: \"57\").toInteger()")
 for name in ("main", "offline", "debug"):
     p = up / f"frontend/android/app/src/{name}/res/values/strings.xml"
     src = p.read_text(encoding="utf-8")

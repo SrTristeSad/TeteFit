@@ -101,3 +101,7 @@ A camada WebGL cancela callbacks pendentes quando o vídeo é pausado, sai da te
 ### Correção de reaplicação do overlay
 
 A CI 47743433272 falhou ao reaplicar a alteração do cartão Workout.jsx: a restauração reconhecia somente o código original ou a versão intermediária, não a versão final. As migrações de Media.jsx e Workout.jsx agora reconhecem explicitamente o estado final antes dos estados legados. Testes de regressão cobrem as versões conhecidas, duplicação e ausência de âncora; a CI também compara o hash do diff upstream após duas aplicações. A compilação do novo commit precisa ser confirmada.
+
+### Instalação definitiva (opcional)
+
+O build local agora aceita `bash scripts/build-android.sh release`, com chave privada fornecida externamente e código de versão crescente. Veja [RELEASE.md](RELEASE.md). O APK de teste permanece inalterado; a versão definitiva tem pacote distinto. Não foram criadas chaves nem testado o build release nesta etapa.

@@ -9,6 +9,7 @@ import { dayOverrideSheet } from '../sheets.jsx'
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import Icon from '../components/Icon.jsx'
+import { EXIDX, imgSrc, figureOf, isCustomEx } from '../lib/exercises.js'
 import './tetefit.css'
 
 const Alarm = registerPlugin('TeteAlarm')
@@ -30,6 +31,10 @@ export function TeteHome() {
   const routines = effectiveRoutines(S, today)
   const sessions = daySessionsStatus(S, today).filter(x => x.routines.length)
   const complete = sessions.length > 0 && sessions.every(x => x.done)
+  const entries = S.active?.entries || routines.flatMap(r => r.ex || [])
+  const first = entries.map(e => EXIDX[e.id]).find(e => e?.img && !isCustomEx(e))
+  const [brokenArt, setBrokenArt] = useState(null)
+  const art = first ? imgSrc(first, figureOf(S)) : null
   const start = () => {
     if (S.active || sessions.length > 1) return nav('/workout')
     if (complete) return nav('/history')
@@ -37,20 +42,21 @@ export function TeteHome() {
     nav('/plan')
   }
   return <main className="tf-page tf-simple">
-    <header className="tf-header"><div><span className="tf-brand">TeteFit</span><h1>Hoje</h1><p>{weekday.format(new Date())}, {dateText.format(new Date())}</p></div>
-      <button className="tf-icon" aria-label="Configurações" onClick={() => nav('/settings')}><Icon name="gear"/></button>
+    <header className="tf-header tf-welcome"><div><h1 className="tf-wordmark">TeteFit<Icon name="heart"/></h1><p>Seu treino, seu ritmo.</p></div>
+      <button className="tf-icon" aria-label="Perfil e configurações" onClick={() => nav('/settings')}><Icon name="person"/></button>
     </header>
     <section className="tf-card tf-clean-days">
       <div className="tf-days">{datesFor().map(d => <button key={isoOf(d)} className={'tf-day' + (isoOf(d) === today ? ' current' : '')} onClick={() => nav('/tetefit-week')}><small>{short.format(d).replace('.', '')}</small><b>{d.getDate()}</b><span className={effectiveRoutines(S, isoOf(d)).length ? 'tf-dot planned' : 'tf-dot'}/></button>)}</div>
     </section>
     <section className="tf-hero tf-flat-hero">
-      <div className="tf-eyebrow">TREINO DE HOJE</div>
-      <h2>{S.active?.name || routines.map(r => r.name).join(' + ') || 'Dia livre'}</h2>
-      <p>{complete && !S.active ? 'Treino registrado' : routines.length ? routines.reduce((n,r) => n + r.ex.length, 0) + ' exercícios' : 'Nenhum treino programado'}</p>
-      <button className="tf-primary" onClick={start}>{S.active ? 'Continuar treino' : complete ? 'Ver histórico' : routines.length ? 'Iniciar treino' : 'Montar treino'}</button>
+      <h2 className="tf-hero-title">Treino de hoje</h2>
+      <div className="tf-hero-name">{S.active?.name || routines.map(r => r.name).join(' + ') || 'Dia livre'}</div>
+      <p>{complete && !S.active ? 'Treino registrado' : routines.length ? routines.reduce((n,r) => n + (r.ex || []).length, 0) + ' exercícios' : 'Nenhum treino programado'}</p>
+      <div className="tf-hero-visual" aria-hidden="true">{art && brokenArt !== art ? <img src={art} alt="" onError={() => setBrokenArt(art)}/> : <div className="tf-hero-symbol"><Icon name="dumbbell"/></div>}</div>
     </section>
-    <button className="tf-row" onClick={() => nav('/tetefit-week')}><span className="tf-tile"><Icon name="calendar"/></span><span className="tf-row-text"><strong>Minha agenda</strong><small>Treinos e alarmes</small></span><span>›</span></button>
-    <button className="tf-link" onClick={() => nav('/overview')}>Ver painel detalhado</button>
+    <button className="tf-primary tf-home-start" onClick={start}><Icon name={complete && !S.active ? 'check' : 'play'}/>{S.active ? 'Continuar treino' : complete ? 'Ver histórico' : routines.length ? 'Iniciar treino' : 'Montar treino'}</button>
+    <button className="tf-row" onClick={() => nav('/tetefit-week')}><span className="tf-tile"><Icon name="calendar"/></span><span className="tf-row-text"><strong>Minha agenda</strong><small>Veja e edite seus treinos da semana</small></span><Icon name="chevronRight"/></button>
+    <div className="tf-home-extra"><button className="tf-link" onClick={() => nav('/library')}><Icon name="dumbbell"/> Biblioteca de exercícios</button><button className="tf-link" onClick={() => nav('/overview')}>Painel detalhado</button></div>
   </main>
 }
 
@@ -94,18 +100,19 @@ export function TeteWeek() {
   }
   const dates = datesFor(offset)
   return <main className="tf-page tf-simple">
-    <header className="tf-header"><div><span className="tf-brand">TeteFit</span><h1>Agenda</h1><p>Treinos e alarmes</p></div><button className="tf-icon" aria-label="Editar plano semanal" onClick={() => nav('/plan')}><Icon name="pencil"/></button></header>
+    <header className="tf-header tf-agenda-header"><button className="tf-icon tf-back" aria-label="Voltar ao início" onClick={() => nav('/home')}><Icon name="chevronRight"/></button><div><h1>Minha agenda</h1><p>Organize seus treinos e alarmes.</p></div><button className="tf-icon" aria-label="Editar plano semanal" onClick={() => nav('/plan')}><Icon name="pencil"/></button></header>
     <div className="tf-week-controls tf-week-line"><button aria-label="Semana anterior" onClick={() => setOffset(v => v - 1)}>‹</button><strong>{dateText.format(dates[0])} – {dateText.format(dates[6])}</strong><button aria-label="Próxima semana" onClick={() => setOffset(v => v + 1)}>›</button></div>
     <section className="tf-week-list">
-      {dates.map(d => { const iso = isoOf(d), day = d.getDay(), planned = effectiveRoutines(S, iso), alarm = alarms[String(day)]
+      {dates.map(d => { const iso = isoOf(d), day = d.getDay(), planned = effectiveRoutines(S, iso), alarm = alarms[String(day)], sessions = daySessionsStatus(S, iso).filter(x => x.routines.length), done = sessions.length > 0 && sessions.every(x => x.done)
         return <div className={'tf-agenda-row' + (iso === todayISO() ? ' current' : '')} key={iso}>
-          <button className="tf-agenda-date" onClick={() => dayOverrideSheet(iso)}><b>{d.getDate()}</b><span>{short.format(d).replace('.', '')}</span></button>
-          <button className="tf-agenda-plan" onClick={() => dayOverrideSheet(iso)}><strong>{planned.map(r => r.name).join(' + ') || 'Descanso'}</strong><small>{planned.length ? 'Editar treino' : 'Adicionar treino'}</small></button>
-          <button className={'tf-agenda-alarm' + (alarm ? ' on' : '')} aria-label={'Alarme de ' + weekday.format(d)} onClick={() => { setSelected(day); setTime(alarm || '07:00'); setStatus('') }}><Icon name="bell"/><span>{alarm || 'Definir'}</span></button>
+          <button className="tf-agenda-date" onClick={() => dayOverrideSheet(iso)}><span>{short.format(d).replace('.', '')}</span><b>{d.getDate()}</b></button>
+          <div className="tf-agenda-content"><button className="tf-agenda-plan" onClick={() => dayOverrideSheet(iso)}><strong>{planned.map(r => r.name).join(' + ') || 'Descanso'}</strong></button>
+          <button className={'tf-agenda-alarm' + (alarm ? ' on' : '')} aria-label={'Alarme de ' + weekday.format(d)} onClick={() => { setSelected(day); setTime(alarm || '07:00'); setStatus('') }}><Icon name="bell"/><span>{alarm ? 'Alarme: ' + alarm : 'Definir alarme'}</span></button></div>
+          <button className="tf-agenda-end" aria-label={done ? 'Treino concluído, editar' : 'Editar treino'} onClick={() => dayOverrideSheet(iso)}>{planned.length > 0 && <span className={'tf-completion' + (done ? ' done' : '')}>{done && <Icon name="check"/>}</span>}<Icon name="chevronRight"/></button>
         </div>
       })}
     </section>
-    <button className="tf-link" onClick={() => nav('/plan')}>Editar rotina semanal</button>
+    <button className="tf-primary tf-agenda-edit" onClick={() => nav('/plan')}><Icon name="plus"/> Editar agenda</button>
     {selected !== null && <section className="tf-card tf-alarm tf-alarm-edit" aria-label="Editar alarme">
       <div className="tf-section-title"><h2>Alarme de {weekday.format(dates.find(d => d.getDay() === selected))}</h2><button className="tf-link" onClick={() => setSelected(null)} disabled={busy}>Fechar</button></div>
       <p>Repete toda semana neste dia, inclusive se o treino for alterado.</p>

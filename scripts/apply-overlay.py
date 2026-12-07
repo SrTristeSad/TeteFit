@@ -63,6 +63,13 @@ replace("frontend/src/components/Media.jsx", "  const clipSrc = useClipInMemory(
 replace("frontend/src/components/Media.jsx", "  const [tried, setTried] = useState({ key: sourcesKey, i: 0 })", "  useEffect(() => { setFailed(null) }, [sourcesKey])\n  const [tried, setTried] = useState({ key: sourcesKey, i: 0 })")
 replace("frontend/src/components/Media.jsx", "className={'exmedia' + (compact ? ' compact' : '')", "className={'exmedia' + (teteHD ? ' tf-hd-media' : '') + (compact ? ' compact' : '')")
 replace("frontend/src/components/Media.jsx", "<video ref={videoRef} className=\"catvid\" src={clipSrc}", "<video key={gif} ref={videoRef} className=\"catvid\" src={clipSrc}")
+replace("frontend/src/components/TabBar.jsx", "settings: 'home', checkin: 'home', muscles: 'library'", "settings: 'profile', checkin: 'home', muscles: 'profile'")
+replace("frontend/src/components/TabBar.jsx", "label={t('Home')}", "label=\"Início\"")
+replace("frontend/src/components/TabBar.jsx", "<span className=\"cir\"><Icon name=\"play\" /></span>", "<span className=\"cir\"><Icon name=\"dumbbell\" /></span>")
+replace("frontend/src/components/TabBar.jsx", " : t('Start')}</span>}", " : 'Treino'}</span>}")
+replace("frontend/src/components/TabBar.jsx", "label={t('Stats')}", "label=\"Progresso\"")
+replace("frontend/src/components/TabBar.jsx", "<Tab active={on('library')} icon=\"dumbbell\" label={t('Exercises')} onClick={() => switchTab('/library')} tour=\"tab-library\" />", "<Tab active={on('profile') || cur === 'library'} icon=\"person\" label=\"Perfil\" onClick={() => switchTab('/settings')} />")
+replace("frontend/src/views/Workout.jsx", "      <div style={{ height: 8 }} />\n      {wc.setShortcuts ?", "      {!editing && !timed && !compact && !dense && !listed && !working && !busy && (() => {\n        const i = entry.sets.findIndex(s => !s.done)\n        return i >= 0 && !isSideSet(entry.sets[i]) && !entry.sets[i].side ? <Button className=\"tf-finish-set\" variant=\"primary\" icon=\"check\" onClick={() => onToggle(i)}>Concluir série {i + 1}</Button> : null\n      })()}\n      <div style={{ height: 8 }} />\n      {wc.setShortcuts ?")
 # Keep Java namespace and custom plugin classes intact. Change only the installable app ID.
 replace("frontend/android/app/build.gradle", 'applicationId "ch.duartesantos.opengym"', 'applicationId "com.srtristesad.tetefit"')
 for name in ("main", "offline", "debug"):
@@ -80,7 +87,7 @@ edits[p] = json.dumps(cfg, indent=2) + "\n"
 # Keep original alias classes but give each launcher entry the TeteFit mark.
 p = up / "frontend/android/app/src/main/AndroidManifest.xml"
 import re
-src = p.read_text(encoding="utf-8")
+src = edits.get(p, p.read_text(encoding="utf-8"))
 src = re.sub(r'android:(icon|roundIcon)="@mipmap/ic_launcher[^"]*"', r'android:\1="@drawable/tetefit_icon"', src)
 edits[p] = src
 for p, src in edits.items():

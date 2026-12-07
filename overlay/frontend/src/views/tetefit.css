@@ -98,3 +98,81 @@
 
 /* Full-HD landscape demonstration: keep the complete exercise in frame. */
 .exmedia.tf-hd-media:not(.mini):not(.compact) video.catvid { height: auto; aspect-ratio: 16 / 9; width: 100%; object-fit: contain; background: #fff; }
+
+/* Approved TeteFit rose / wine concept — real workout data, native Android safe areas. */
+:root[data-theme="light"] {
+  --bg: #fff5f8; --bg-el: #fff7fa; --surface: #fffafb; --surface-2: #f8e4eb;
+  --surface-3: #efd0dd; --label: #391727; --label-2: #705965; --sep: #efdce5;
+}
+:root[data-theme="light"] .tf-simple { --tf-pink:#f7dce6; --tf-wine:#8c244b; --tf-shadow:0 5px 16px rgba(94,35,65,.07); }
+.tf-simple { padding-top: 24px; }
+.tf-welcome { position: relative; padding: 16px 3px 14px; isolation:isolate; overflow:hidden; }
+:root[data-theme="light"] .tf-welcome::before { content:''; position:absolute; z-index:-1; width:200px; height:200px; top:-100px; right:-75px; border-radius:48% 52% 60% 40%; background:#f7d9e6; transform:rotate(-23deg); }
+.tf-page .tf-wordmark { display:flex; align-items:center; gap:4px; font-size:clamp(32px,8vw,43px); color:#8c244b; font-weight:800; letter-spacing:-.045em; }
+.tf-wordmark .icn { font-size:.64em; }
+:root[data-theme="dark"] .tf-page .tf-wordmark { color:#e9a9c6; }
+.tf-page .tf-welcome p { text-transform:none; margin:5px 0; font-size:15px; }
+.tf-welcome .tf-icon,.tf-agenda-header .tf-icon { display:grid; place-items:center; box-shadow:var(--tf-shadow,none); flex-shrink:0; color:var(--acc-ink); }
+.tf-clean-days { padding:7px; box-shadow:var(--tf-shadow,none); }
+.tf-clean-days .tf-day { background:var(--surface-2); border-radius:12px; gap:3px; min-height:52px; }
+.tf-clean-days .tf-day.current { background:linear-gradient(145deg,#b65078,#8b214a); color:#fff; }
+.tf-clean-days .tf-day b { font-size:17px; }
+.tf-flat-hero { position:relative; overflow:hidden; padding:17px 17px 0; border:1px solid rgba(255,255,255,.8); border-radius:22px; background:linear-gradient(155deg,#fce8f0,#eac0d2); box-shadow:var(--tf-shadow,none); margin-bottom:0; }
+.tf-page .tf-hero-title { font-size:24px; font-weight:750; margin:0 0 4px; letter-spacing:-.035em; color:#55203a; }
+.tf-hero-name { font-size:19px; line-height:1.3; color:#563a4b; overflow-wrap:anywhere; }
+.tf-hero-visual { min-height:132px; height:clamp(132px,45vw,218px); display:grid; place-items:center; margin-top:6px; }
+.tf-hero-visual img { width:100%; height:100%; max-height:218px; object-fit:contain; border-radius:14px; }
+.tf-hero-symbol { color:#a94f76; font-size:76px; opacity:.72; }
+.tf-page .tf-primary { display:flex; width:100%; align-items:center; justify-content:center; gap:9px; background:linear-gradient(180deg,#b64c76,#861c43); border-radius:999px; min-height:49px; color:#fff; font-size:17px; box-shadow:0 5px 11px rgba(104,28,60,.13); }
+.tf-primary .icn { font-size:20px; }
+.tf-home-start { margin:14px 0 20px; }
+.tf-page .tf-row { padding:13px; border-radius:19px; box-shadow:var(--tf-shadow,none); }
+.tf-home-extra { display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px; }
+.tf-home-extra .tf-link { display:flex; align-items:center; gap:5px; font-size:13px; }
+.tf-agenda-header { align-items:flex-start; text-align:center; gap:7px; }
+.tf-agenda-header>div { flex:1; min-width:0; }
+.tf-page .tf-agenda-header h1 { font-size:24px; margin:7px 0; }
+.tf-page .tf-agenda-header p { font-size:12px; text-transform:none; }
+.tf-back .icn { transform:rotate(180deg); }
+.tf-week-line { margin:0 0 9px; }
+.tf-week-line button { min-height:36px; }
+.tf-week-list { display:grid; gap:7px; border:0; background:transparent; overflow:visible; border-radius:0; }
+.tf-agenda-row { grid-template-columns:52px minmax(0,1fr) auto; gap:8px; padding:7px; border:1px solid var(--sep); border-radius:17px; background:var(--surface); box-shadow:var(--tf-shadow,none); }
+.tf-agenda-row:last-child { border-bottom:1px solid var(--sep); }
+.tf-agenda-row.current { background:var(--surface-2); border-color:#e7b6ca; }
+.tf-agenda-row .tf-agenda-date { background:var(--surface-2); min-height:49px; border-radius:12px; gap:0; }
+.tf-agenda-row.current .tf-agenda-date { background:linear-gradient(150deg,#bd557c,#90244d); color:#fff; }
+.tf-agenda-row.current .tf-agenda-date span { color:#fff; }
+.tf-agenda-date b { font-size:18px; }
+.tf-agenda-date span { text-transform:capitalize; font-weight:600; }
+.tf-agenda-content { min-width:0; display:grid; }
+.tf-agenda-row .tf-agenda-plan { min-height:34px; padding:3px 0 0; font-size:15px; }
+.tf-agenda-row .tf-agenda-alarm { display:flex; justify-content:flex-start; align-items:center; gap:4px; min-height:35px; padding:0; background:transparent; border-radius:0; }
+.tf-agenda-row .tf-agenda-alarm .icn { color:var(--acc-ink); width:17px; height:17px; }
+.tf-agenda-row .tf-agenda-alarm span { font-weight:500; color:var(--label-2); }
+.tf-agenda-row .tf-agenda-end { display:flex; align-items:center; gap:5px; min-width:40px; padding:0 2px; }
+.tf-completion { display:grid; place-items:center; height:24px; width:24px; border:1.5px solid #c5a2b4; border-radius:50%; flex:none; }
+.tf-completion.done { color:white; background:#a63c65; border-color:#a63c65; }
+.tf-agenda-end>.icn { font-size:15px; }
+.tf-agenda-edit { margin:15px 0 7px; }
+:root[data-theme="light"] #tabbar { background:rgba(255,248,251,.97); border-color:#ecdce4; }
+#tabbar button { min-height:44px; justify-content:center; gap:4px; }
+#tabbar button.start { margin-top:0; }
+#tabbar button.start .cir { width:28px; height:28px; background:transparent; color:var(--label-2); box-shadow:none; }
+#tabbar button.start .cir .icn { font-size:1.56rem; color:inherit; --icon-stroke:1.65; }
+#tabbar button.start span { color:var(--label-2); font-weight:500; }
+#tabbar button.start.on .cir,#tabbar button.start.on span,#tabbar button.start.rec .cir,#tabbar button.start.rec span { color:var(--acc-ink); }
+#tabbar button.start.rec .cir { background:transparent; box-shadow:none; }
+#tabbar button.start.rec .cir::after { display:none; }
+:root[data-theme="light"] .tf-workout .card { background:#fffbfc; border-color:#efdae4; border-radius:20px; box-shadow:0 4px 16px rgba(94,35,65,.05); }
+:root[data-theme="light"] .tf-workout .whdr-bar { background:var(--bg); }
+.tf-workout .whdr-name { font-size:1.125rem; font-weight:750; }
+.tf-workout .wprog { height:7px; }
+.tf-workout .exmedia { border-radius:20px; }
+.tf-workout .exmedia:not(.mini):not(.compact):not(.viewer) { min-height:0; }
+.tf-workout .exhd { margin-top:12px; }
+.tf-workout .exhd>div:first-of-type { font-weight:750 !important; }
+.tf-workout .btn.primary { border-radius:999px; background:linear-gradient(180deg,#b64c76,#861c43); color:white; }
+.tf-workout .tf-finish-set { margin-top:14px; min-height:48px; }
+:root[data-theme="light"] .tf-workout .setrow.done { background:#f9e5ee; }
+@media(max-width:360px) { .tf-simple { padding-inline:12px; } .tf-agenda-row { grid-template-columns:43px minmax(0,1fr) auto; gap:5px; } .tf-agenda-end { gap:3px; } .tf-completion { width:20px;height:20px; } }

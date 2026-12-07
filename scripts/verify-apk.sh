@@ -15,7 +15,13 @@ for p in INTERNET ACCESS_NETWORK_STATE ACCESS_WIFI_STATE REQUEST_INSTALL_PACKAGE
     exit 1
   fi
 done
-grep -q "android.permission.POST_NOTIFICATIONS" <<< "$permissions"
+for p in POST_NOTIFICATIONS SCHEDULE_EXACT_ALARM RECEIVE_BOOT_COMPLETED FOREGROUND_SERVICE_MEDIA_PLAYBACK; do
+  grep -q "android.permission.$p" <<< "$permissions" || { echo "Missing alarm permission: $p"; exit 1; }
+done
+manifest="$("$tools" dump xmltree "$apk" --file AndroidManifest.xml)"
+for component in 'TeteAlarmPlugin$AlarmReceiver' 'TeteAlarmPlugin$RingService'; do
+  grep -Fq "$component" <<< "$manifest" || { echo "Missing native alarm component: $component"; exit 1; }
+done
 # Confirm that the merged plugin registry does not contain Google's scanner.
 plugins="$(unzip -p "$apk" assets/capacitor.plugins.json)"
 if grep -qi mlkit <<< "$plugins"; then echo "Unexpected ML Kit plugin"; exit 1; fi

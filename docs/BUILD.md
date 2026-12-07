@@ -61,3 +61,7 @@ O script valida os cabeçalhos de todos os WebP e a verificação upstream confi
 ### Atualização das preferências de mídia
 
 Novos perfis começam com animações em tamanho completo. Na primeira carga de um perfil local salvo em versões anteriores, apenas a preferência de tamanho da demonstração é migrada para completa; a seleção masculina/feminina, fichas, cargas e histórico permanecem intactos. A preferência de qualidade é fixada em 1080 como alvo, com fallback explícito para os arquivos incluídos. Os testes de regressão da CI validam que o verificador de cabeçalhos rejeita mídia de 180 px, imagens estáticas e conjuntos mistos. Esses testes não comprovam a qualidade visual nem substituem testes em aparelho. A compilação pública permanece em 180 px até obter mídia licenciada.
+
+## Visual aprovado
+
+Início, agenda e treino seguem o mockup em rosa e vinho. A imagem do treino é a demonstração estática disponível do primeiro exercício real; não são usadas fotografias inventadas como demonstrações. Perfil abre configurações; a biblioteca continua acessível pelo início. O botão concluir série usa o mesmo callback do controle existente, somente para uma série comum sem temporizador ou lados separados. O manifesto preserva os componentes nativos de alarme e a CI exige suas permissões e seu registro no APK. Ainda é necessária validação visual e funcional em aparelho físico.

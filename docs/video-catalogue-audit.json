@@ -1,0 +1,2926 @@
+{
+  "openGymRevision": "97f0c91925106f505838e22e7cdc9ce49a323deb",
+  "externalRevision": "8df685fb8ed07dc2e35f6f81da9dcdc7219109c6",
+  "method": "Exact normalized name and equipment, unique external match; no video inspection",
+  "openGymExercises": 5632,
+  "externalEntries": 317,
+  "matchedExercises": 205,
+  "uniqueExternalMatches": 204,
+  "videoReferences": 389,
+  "matches": [
+    {
+      "openGymId": "0970",
+      "openGymName": "band assisted pull-up",
+      "equipment": "band",
+      "externalId": "0970",
+      "externalName": "Band Assisted Pull-up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3971",
+      "openGymName": "band bent over rear lateral raise",
+      "equipment": "band",
+      "externalId": "drv-band-bent-over-rear-lateral-raise",
+      "externalName": "Band Bent-Over Rear Lateral Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4031",
+      "openGymName": "band hip abduction",
+      "equipment": "band",
+      "externalId": "3006",
+      "externalName": "Band Hip Abduction",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4029",
+      "openGymName": "band hip adduction",
+      "equipment": "band",
+      "externalId": "drv-band-hip-adduction",
+      "externalName": "Band Hip Adduction",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0983",
+      "openGymName": "band kneeling one arm pulldown",
+      "equipment": "band",
+      "externalId": "0983",
+      "externalName": "Band Kneeling One Arm Pulldown",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3939",
+      "openGymName": "band overhead triceps extension",
+      "equipment": "band",
+      "externalId": "new-band-overhead-triceps-extension",
+      "externalName": "Band Overhead Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0991",
+      "openGymName": "band pull through",
+      "equipment": "band",
+      "externalId": "0991",
+      "externalName": "Band Pull Through",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3518",
+      "openGymName": "band seated leg extension",
+      "equipment": "band",
+      "externalId": "0980",
+      "externalName": "Band Seated Leg Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3896",
+      "openGymName": "band seated row",
+      "equipment": "band",
+      "externalId": "0990",
+      "externalName": "Band Seated Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3841",
+      "openGymName": "band side bend",
+      "equipment": "band",
+      "externalId": "0002",
+      "externalName": "Band Side Bend",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1005",
+      "openGymName": "band standing crunch",
+      "equipment": "band",
+      "externalId": "1005",
+      "externalName": "Band Standing Crunch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4033",
+      "openGymName": "band standing leg curl",
+      "equipment": "band",
+      "externalId": "0988",
+      "externalName": "Band Standing Leg Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1022",
+      "openGymName": "band standing rear delt row",
+      "equipment": "band",
+      "externalId": "1022",
+      "externalName": "Band Standing Rear Delt Row",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "3845",
+      "openGymName": "band straight back seated row",
+      "equipment": "band",
+      "externalId": "3144",
+      "externalName": "Band Straight-Back Seated Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0025",
+      "openGymName": "barbell bench press",
+      "equipment": "barbell",
+      "externalId": "0025",
+      "externalName": "Barbell Bench Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0028",
+      "openGymName": "barbell clean and press",
+      "equipment": "barbell",
+      "externalId": "0028",
+      "externalName": "Barbell Clean And Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0030",
+      "openGymName": "barbell close-grip bench press",
+      "equipment": "barbell",
+      "externalId": "0030",
+      "externalName": "Barbell Close Grip Bench Press",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "0031",
+      "openGymName": "barbell curl",
+      "equipment": "barbell",
+      "externalId": "0031",
+      "externalName": "Barbell Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0033",
+      "openGymName": "barbell decline bench press",
+      "equipment": "barbell",
+      "externalId": "0033",
+      "externalName": "Barbell Decline Bench Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0038",
+      "openGymName": "barbell drag curl",
+      "equipment": "barbell",
+      "externalId": "0038",
+      "externalName": "Barbell Drag Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0041",
+      "openGymName": "barbell front raise",
+      "equipment": "barbell",
+      "externalId": "0041",
+      "externalName": "Barbell Front Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0042",
+      "openGymName": "barbell front squat",
+      "equipment": "barbell",
+      "externalId": "0042",
+      "externalName": "Barbell Front Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0047",
+      "openGymName": "barbell incline bench press",
+      "equipment": "barbell",
+      "externalId": "0047",
+      "externalName": "Barbell Incline Bench Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0054",
+      "openGymName": "barbell lunge",
+      "equipment": "barbell",
+      "externalId": "0054",
+      "externalName": "Barbell Lunge",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0072",
+      "openGymName": "barbell prone incline curl",
+      "equipment": "barbell",
+      "externalId": "0072",
+      "externalName": "Barbell Prone Incline Curl",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "0075",
+      "openGymName": "barbell rear delt raise",
+      "equipment": "barbell",
+      "externalId": "0075",
+      "externalName": "Barbell Rear Delt Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0082",
+      "openGymName": "barbell reverse wrist curl",
+      "equipment": "barbell",
+      "externalId": "0082",
+      "externalName": "Barbell Reverse Wrist Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0095",
+      "openGymName": "barbell shrug",
+      "equipment": "barbell",
+      "externalId": "0095",
+      "externalName": "Barbell Shrug",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0104",
+      "openGymName": "barbell standing back wrist curl",
+      "equipment": "barbell",
+      "externalId": "0104",
+      "externalName": "Barbell Standing Back Wrist Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0116",
+      "openGymName": "barbell straight leg deadlift",
+      "equipment": "barbell",
+      "externalId": "0116",
+      "externalName": "Barbell Straight Leg Deadlift",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0123",
+      "openGymName": "barbell wide-grip upright row",
+      "equipment": "barbell",
+      "externalId": "0123",
+      "externalName": "Barbell Wide-Grip Upright Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0128",
+      "openGymName": "battling ropes",
+      "equipment": "rope",
+      "externalId": "0128",
+      "externalName": "Battling Ropes",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0131",
+      "openGymName": "bent knee lying twist (on stability ball)",
+      "equipment": "stability ball",
+      "externalId": "3639",
+      "externalName": "Bent Knee Lying Twist on Stability Ball",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1160",
+      "openGymName": "burpee",
+      "equipment": "body weight",
+      "externalId": "1160",
+      "externalName": "Burpee",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1494",
+      "openGymName": "butterfly yoga pose",
+      "equipment": "body weight",
+      "externalId": "1494",
+      "externalName": "Butterfly Yoga Pose",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0175",
+      "openGymName": "cable kneeling crunch",
+      "equipment": "cable",
+      "externalId": "0175",
+      "externalName": "Cable Kneeling Crunch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0178",
+      "openGymName": "cable lateral raise",
+      "equipment": "cable",
+      "externalId": "0178",
+      "externalName": "Cable Lateral Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0187",
+      "openGymName": "cable lying triceps extension",
+      "equipment": "cable",
+      "externalId": "0186",
+      "externalName": "Cable Lying Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0190",
+      "openGymName": "cable one arm curl",
+      "equipment": "cable",
+      "externalId": "0190",
+      "externalName": "Cable One Arm Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "2689",
+      "openGymName": "cable one arm front raise",
+      "equipment": "cable",
+      "externalId": "0162",
+      "externalName": "Cable One Arm Front Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0192",
+      "openGymName": "cable one arm lateral raise",
+      "equipment": "cable",
+      "externalId": "0192",
+      "externalName": "Cable One Arm Lateral Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1205",
+      "openGymName": "cable one arm twisting seated row",
+      "equipment": "cable",
+      "externalId": "0861",
+      "externalName": "Cable One-Arm Twisting Seated Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0198",
+      "openGymName": "cable pulldown",
+      "equipment": "cable",
+      "externalId": "0198",
+      "externalName": "Cable Pulldown",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0203",
+      "openGymName": "cable rear delt row (with rope)",
+      "equipment": "cable",
+      "externalId": "0203",
+      "externalName": "Cable Rear Delt Row (with rope)",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0213",
+      "openGymName": "cable seated high row (v-bar)",
+      "equipment": "cable",
+      "externalId": "0213",
+      "externalName": "Cable Seated High Row (V-bar)",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0226",
+      "openGymName": "cable standing crunch",
+      "equipment": "cable",
+      "externalId": "0226",
+      "externalName": "Cable Standing Crunch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0227",
+      "openGymName": "cable standing fly",
+      "equipment": "cable",
+      "externalId": "1269",
+      "externalName": "Cable Standing Fly",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0229",
+      "openGymName": "cable standing inner curl",
+      "equipment": "cable",
+      "externalId": "0229",
+      "externalName": "Cable Standing Inner Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0230",
+      "openGymName": "cable standing lift",
+      "equipment": "cable",
+      "externalId": "0230",
+      "externalName": "Cable Standing Lift",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0231",
+      "openGymName": "cable standing one arm triceps extension",
+      "equipment": "cable",
+      "externalId": "0231",
+      "externalName": "Cable Standing One Arm Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0238",
+      "openGymName": "cable straight arm pulldown",
+      "equipment": "cable",
+      "externalId": "0238",
+      "externalName": "Cable Straight Arm Pulldown",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0862",
+      "openGymName": "cable twist (up-down)",
+      "equipment": "cable",
+      "externalId": "0862",
+      "externalName": "Cable Twist (up-down)",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0248",
+      "openGymName": "cambered bar lying row",
+      "equipment": "barbell",
+      "externalId": "0248",
+      "externalName": "Cambered Bar Lying Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "2839",
+      "openGymName": "chest lift with rotation",
+      "equipment": "body weight",
+      "externalId": "drv-chest-lift-with-rotation",
+      "externalName": "Chest Lift with Rotation",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4509",
+      "openGymName": "chin to chest stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-chin-to-chest-stretch",
+      "externalName": "Chin-to-Chest Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0253",
+      "openGymName": "chin-ups (narrow parallel grip)",
+      "equipment": "body weight",
+      "externalId": "0253",
+      "externalName": "Chin-ups (narrow parallel grip)",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1327",
+      "openGymName": "close grip chin-up",
+      "equipment": "body weight",
+      "externalId": "2987",
+      "externalName": "Close Grip Chin-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0259",
+      "openGymName": "close-grip push-up",
+      "equipment": "body weight",
+      "externalId": "0259",
+      "externalName": "Close-Grip Push-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4726",
+      "openGymName": "commando pull up",
+      "equipment": "body weight",
+      "externalId": "drv-commando-pull-up",
+      "externalName": "Commando Pull-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4296",
+      "openGymName": "crossover kneeling hip flexor stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-crossover-kneeling-hip-flexor-stretch",
+      "externalName": "Crossover Kneeling Hip Flexor Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0284",
+      "openGymName": "donkey calf raise",
+      "equipment": "body weight",
+      "externalId": "0284",
+      "externalName": "Donkey Calf Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "2137",
+      "openGymName": "dumbbell arnold press",
+      "equipment": "dumbbell",
+      "externalId": "2137",
+      "externalName": "Dumbbell Arnold Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0293",
+      "openGymName": "dumbbell bent over row",
+      "equipment": "dumbbell",
+      "externalId": "0293",
+      "externalName": "Dumbbell Bent-Over Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0294",
+      "openGymName": "dumbbell biceps curl",
+      "equipment": "dumbbell",
+      "externalId": "0294",
+      "externalName": "Dumbbell Biceps Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1731",
+      "openGymName": "dumbbell close grip press",
+      "equipment": "dumbbell",
+      "externalId": "0296",
+      "externalName": "Dumbbell Close-Grip Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0296",
+      "openGymName": "dumbbell close-grip press",
+      "equipment": "dumbbell",
+      "externalId": "0296",
+      "externalName": "Dumbbell Close-Grip Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0297",
+      "openGymName": "dumbbell concentration curl",
+      "equipment": "dumbbell",
+      "externalId": "0297",
+      "externalName": "Dumbbell Concentration Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0298",
+      "openGymName": "dumbbell cross body hammer curl",
+      "equipment": "dumbbell",
+      "externalId": "0298",
+      "externalName": "Dumbbell Cross Body Hammer Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0300",
+      "openGymName": "dumbbell deadlift",
+      "equipment": "dumbbell",
+      "externalId": "0300",
+      "externalName": "Dumbbell Deadlift",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0308",
+      "openGymName": "dumbbell fly",
+      "equipment": "dumbbell",
+      "externalId": "0308",
+      "externalName": "Dumbbell Fly",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1277",
+      "openGymName": "dumbbell fly on exercise ball",
+      "equipment": "dumbbell",
+      "externalId": "1277",
+      "externalName": "Dumbbell Fly On Exercise Ball",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0310",
+      "openGymName": "dumbbell front raise",
+      "equipment": "dumbbell",
+      "externalId": "0310",
+      "externalName": "Dumbbell Front Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1760",
+      "openGymName": "dumbbell goblet squat",
+      "equipment": "dumbbell",
+      "externalId": "1760",
+      "externalName": "Dumbbell Goblet Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0314",
+      "openGymName": "dumbbell incline bench press",
+      "equipment": "dumbbell",
+      "externalId": "0314",
+      "externalName": "Dumbbell Incline Bench Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0315",
+      "openGymName": "dumbbell incline biceps curl",
+      "equipment": "dumbbell",
+      "externalId": "0322",
+      "externalName": "Dumbbell Incline Biceps Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0318",
+      "openGymName": "dumbbell incline curl",
+      "equipment": "dumbbell",
+      "externalId": "0318",
+      "externalName": "Dumbbell Incline Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0319",
+      "openGymName": "dumbbell incline fly",
+      "equipment": "dumbbell",
+      "externalId": "0319",
+      "externalName": "Dumbbell Incline Fly",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1278",
+      "openGymName": "dumbbell incline fly on exercise ball",
+      "equipment": "dumbbell",
+      "externalId": "1278",
+      "externalName": "Dumbbell Incline Fly On Exercise Ball",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0320",
+      "openGymName": "dumbbell incline hammer curl",
+      "equipment": "dumbbell",
+      "externalId": "0320",
+      "externalName": "Dumbbell Incline Hammer Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0321",
+      "openGymName": "dumbbell incline hammer press",
+      "equipment": "dumbbell",
+      "externalId": "0321",
+      "externalName": "Dumbbell Incline Hammer Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0326",
+      "openGymName": "dumbbell incline rear lateral raise",
+      "equipment": "dumbbell",
+      "externalId": "0326",
+      "externalName": "Dumbbell Incline Rear Lateral Raise",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "0327",
+      "openGymName": "dumbbell incline row",
+      "equipment": "dumbbell",
+      "externalId": "0327",
+      "externalName": "Dumbbell Incline Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0329",
+      "openGymName": "dumbbell incline shrug",
+      "equipment": "dumbbell",
+      "externalId": "0329",
+      "externalName": "Dumbbell Incline Shrug",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0330",
+      "openGymName": "dumbbell incline triceps extension",
+      "equipment": "dumbbell",
+      "externalId": "0330",
+      "externalName": "Dumbbell Incline Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0332",
+      "openGymName": "dumbbell iron cross",
+      "equipment": "dumbbell",
+      "externalId": "0332",
+      "externalName": "Dumbbell Iron Cross",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0333",
+      "openGymName": "dumbbell kickback",
+      "equipment": "dumbbell",
+      "externalId": "0333",
+      "externalName": "Dumbbell Kickback",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0334",
+      "openGymName": "dumbbell lateral raise",
+      "equipment": "dumbbell",
+      "externalId": "0334",
+      "externalName": "Dumbbell Lateral Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0336",
+      "openGymName": "dumbbell lunge",
+      "equipment": "dumbbell",
+      "externalId": "0336",
+      "externalName": "Dumbbell Lunge",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1729",
+      "openGymName": "dumbbell lying alternate extension",
+      "equipment": "dumbbell",
+      "externalId": "1729",
+      "externalName": "Dumbbell Lying Alternate Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0340",
+      "openGymName": "dumbbell lying hammer press",
+      "equipment": "dumbbell",
+      "externalId": "0340",
+      "externalName": "Dumbbell Lying Hammer Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "6161",
+      "openGymName": "dumbbell lying leg curl",
+      "equipment": "dumbbell",
+      "externalId": "0343",
+      "externalName": "Dumbbell Lying Leg Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1328",
+      "openGymName": "dumbbell lying rear delt row",
+      "equipment": "dumbbell",
+      "externalId": "1328",
+      "externalName": "Dumbbell Lying Rear Delt Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0351",
+      "openGymName": "dumbbell lying triceps extension",
+      "equipment": "dumbbell",
+      "externalId": "0351",
+      "externalName": "Dumbbell Lying Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0355",
+      "openGymName": "dumbbell one arm lateral raise",
+      "equipment": "dumbbell",
+      "externalId": "0355",
+      "externalName": "Dumbbell One Arm Lateral Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4343",
+      "openGymName": "dumbbell one arm triceps extension",
+      "equipment": "dumbbell",
+      "externalId": "0306",
+      "externalName": "Dumbbell One-Arm Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1672",
+      "openGymName": "dumbbell one arm zottman preacher curl",
+      "equipment": "dumbbell",
+      "externalId": "1672",
+      "externalName": "Dumbbell One Arm Zottman Preacher Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0369",
+      "openGymName": "dumbbell over bench wrist curl",
+      "equipment": "dumbbell",
+      "externalId": "0369",
+      "externalName": "Dumbbell Over Bench Wrist Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1329",
+      "openGymName": "dumbbell palm rotational bent over row",
+      "equipment": "dumbbell",
+      "externalId": "1329",
+      "externalName": "Dumbbell Palm Rotational Bent Over Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1673",
+      "openGymName": "dumbbell preacher curl over exercise ball",
+      "equipment": "dumbbell",
+      "externalId": "1673",
+      "externalName": "Dumbbell Preacher Curl Over Exercise Ball",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0373",
+      "openGymName": "dumbbell pronate-grip triceps extension",
+      "equipment": "dumbbell",
+      "externalId": "0373",
+      "externalName": "Dumbbell Pronate-grip Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0374",
+      "openGymName": "dumbbell prone incline curl",
+      "equipment": "dumbbell",
+      "externalId": "0374",
+      "externalName": "Dumbbell Prone Incline Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1379",
+      "openGymName": "dumbbell seated calf raise",
+      "equipment": "dumbbell",
+      "externalId": "1379",
+      "externalName": "Dumbbell Seated Calf Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0392",
+      "openGymName": "dumbbell seated front raise",
+      "equipment": "dumbbell",
+      "externalId": "0392",
+      "externalName": "Dumbbell Seated Front Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0394",
+      "openGymName": "dumbbell seated kickback",
+      "equipment": "dumbbell",
+      "externalId": "0394",
+      "externalName": "Dumbbell Seated Kickback",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0396",
+      "openGymName": "dumbbell seated lateral raise",
+      "equipment": "dumbbell",
+      "externalId": "0396",
+      "externalName": "Dumbbell Seated Lateral Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0397",
+      "openGymName": "dumbbell seated neutral wrist curl",
+      "equipment": "dumbbell",
+      "externalId": "0397",
+      "externalName": "Dumbbell Seated Neutral Wrist Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0402",
+      "openGymName": "dumbbell seated preacher curl",
+      "equipment": "dumbbell",
+      "externalId": "0402",
+      "externalName": "Dumbbell Seated Preacher Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "2188",
+      "openGymName": "dumbbell seated triceps extension",
+      "equipment": "dumbbell",
+      "externalId": "2188",
+      "externalName": "Dumbbell Seated Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0406",
+      "openGymName": "dumbbell shrug",
+      "equipment": "dumbbell",
+      "externalId": "0406",
+      "externalName": "Dumbbell Shrug",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0407",
+      "openGymName": "dumbbell side bend",
+      "equipment": "dumbbell",
+      "externalId": "0407",
+      "externalName": "Dumbbell Side Bend",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0409",
+      "openGymName": "dumbbell single leg calf raise",
+      "equipment": "dumbbell",
+      "externalId": "0409",
+      "externalName": "Dumbbell Single Leg Calf Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0411",
+      "openGymName": "dumbbell single leg squat",
+      "equipment": "dumbbell",
+      "externalId": "0411",
+      "externalName": "Dumbbell Single Leg Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0413",
+      "openGymName": "dumbbell squat",
+      "equipment": "dumbbell",
+      "externalId": "0413",
+      "externalName": "Dumbbell Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0417",
+      "openGymName": "dumbbell standing calf raise",
+      "equipment": "dumbbell",
+      "externalId": "0417",
+      "externalName": "Dumbbell Standing Calf Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0432",
+      "openGymName": "dumbbell stiff leg deadlift",
+      "equipment": "dumbbell",
+      "externalId": "0432",
+      "externalName": "Dumbbell Stiff Leg Deadlift",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "5121",
+      "openGymName": "dumbbell sumo squat",
+      "equipment": "dumbbell",
+      "externalId": "new-dumbbell-sumo-squat",
+      "externalName": "Dumbbell Sumo Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0437",
+      "openGymName": "dumbbell upright row",
+      "equipment": "dumbbell",
+      "externalId": "0437",
+      "externalName": "Dumbbell Upright Row",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "0445",
+      "openGymName": "ez barbell anti gravity press",
+      "equipment": "ez barbell",
+      "externalId": "0445",
+      "externalName": "EZ Barbell Anti Gravity Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4283",
+      "openGymName": "feet and ankles rotation stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-feet-and-ankles-rotation-stretch",
+      "externalName": "Feet and Ankles Rotation Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4282",
+      "openGymName": "feet and ankles stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-feet-and-ankles-stretch",
+      "externalName": "Feet and Ankles Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0463",
+      "openGymName": "front plank",
+      "equipment": "body weight",
+      "externalId": "0464",
+      "externalName": "Front Plank",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1764",
+      "openGymName": "hanging leg hip raise",
+      "equipment": "body weight",
+      "externalId": "1764",
+      "externalName": "Hanging Leg Hip Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0475",
+      "openGymName": "hanging straight leg raise",
+      "equipment": "body weight",
+      "externalId": "0474",
+      "externalName": "Hanging Straight Leg Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4286",
+      "openGymName": "hip circles stretch",
+      "equipment": "body weight",
+      "externalId": "0257",
+      "externalName": "Hip Circles Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4673",
+      "openGymName": "hip extension stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-hip-extension-stretch",
+      "externalName": "Hip Extension Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0493",
+      "openGymName": "incline push-up",
+      "equipment": "body weight",
+      "externalId": "0493",
+      "externalName": "Incline Push-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3388",
+      "openGymName": "inverted row between chairs",
+      "equipment": "body weight",
+      "externalId": "0499",
+      "externalName": "Inverted Row Between Chairs",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0498",
+      "openGymName": "inverted row with straps",
+      "equipment": "body weight",
+      "externalId": "0498",
+      "externalName": "Inverted Row With Straps",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1419",
+      "openGymName": "iron cross stretch",
+      "equipment": "body weight",
+      "externalId": "1419",
+      "externalName": "Iron Cross Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "6103",
+      "openGymName": "jackknife",
+      "equipment": "body weight",
+      "externalId": "drv-jackknife-pilates",
+      "externalName": "Jackknife",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "2612",
+      "openGymName": "jump rope",
+      "equipment": "rope",
+      "externalId": "2612",
+      "externalName": "Jump Rope",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3765",
+      "openGymName": "jump step up",
+      "equipment": "body weight",
+      "externalId": "drv-jump-step-up",
+      "externalName": "Jump Step-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3094",
+      "openGymName": "jumping jack",
+      "equipment": "body weight",
+      "externalId": "new-low-impact-jumping-jack",
+      "externalName": "Jumping Jack",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3322",
+      "openGymName": "kettlebell deadlift",
+      "equipment": "kettlebell",
+      "externalId": "drv-kettlebell-deadlift",
+      "externalName": "Kettlebell Deadlift",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1812",
+      "openGymName": "kneeling back rotation stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-kneeling-back-rotation-stretch",
+      "externalName": "Kneeling Back Rotation Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1346",
+      "openGymName": "kneeling lat stretch",
+      "equipment": "body weight",
+      "externalId": "1346",
+      "externalName": "Kneeling Lat Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0562",
+      "openGymName": "landmine 180",
+      "equipment": "barbell",
+      "externalId": "0562",
+      "externalName": "Landmine 180",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0573",
+      "openGymName": "lever back extension",
+      "equipment": "leverage machine",
+      "externalId": "0573",
+      "externalName": "Lever Back Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0581",
+      "openGymName": "lever high row",
+      "equipment": "leverage machine",
+      "externalId": "0581",
+      "externalName": "Lever High Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "2951",
+      "openGymName": "lever horizontal leg press",
+      "equipment": "leverage machine",
+      "externalId": "2611",
+      "externalName": "Lever Horizontal Leg Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1195",
+      "openGymName": "lever incline hammer chest press",
+      "equipment": "leverage machine",
+      "externalId": "1299",
+      "externalName": "Lever Incline Hammer Chest Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0582",
+      "openGymName": "lever kneeling leg curl",
+      "equipment": "leverage machine",
+      "externalId": "0582",
+      "externalName": "Lever Kneeling Leg Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0584",
+      "openGymName": "lever lateral raise",
+      "equipment": "leverage machine",
+      "externalId": "0584",
+      "externalName": "Lever Lateral Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0585",
+      "openGymName": "lever leg extension",
+      "equipment": "leverage machine",
+      "externalId": "0585",
+      "externalName": "Lever Leg Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0586",
+      "openGymName": "lever lying leg curl",
+      "equipment": "leverage machine",
+      "externalId": "0586",
+      "externalName": "Lever Lying Leg Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0592",
+      "openGymName": "lever preacher curl",
+      "equipment": "leverage machine",
+      "externalId": "0592",
+      "externalName": "Lever Preacher Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0593",
+      "openGymName": "lever reverse hyperextension",
+      "equipment": "leverage machine",
+      "externalId": "0593",
+      "externalName": "Lever Reverse Hyperextension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1349",
+      "openGymName": "lever reverse t-bar row",
+      "equipment": "leverage machine",
+      "externalId": "1349",
+      "externalName": "Lever Reverse T-Bar Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0594",
+      "openGymName": "lever seated calf raise",
+      "equipment": "leverage machine",
+      "externalId": "0594",
+      "externalName": "Lever Seated Calf Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1452",
+      "openGymName": "lever seated crunch",
+      "equipment": "leverage machine",
+      "externalId": "1452",
+      "externalName": "Lever Seated Crunch",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "1451",
+      "openGymName": "lever seated dip",
+      "equipment": "leverage machine",
+      "externalId": "1451",
+      "externalName": "Lever Seated Dip",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0597",
+      "openGymName": "lever seated hip abduction",
+      "equipment": "leverage machine",
+      "externalId": "0597",
+      "externalName": "Lever Seated Hip Abduction",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0598",
+      "openGymName": "lever seated hip adduction",
+      "equipment": "leverage machine",
+      "externalId": "0598",
+      "externalName": "Lever Seated Hip Adduction",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0599",
+      "openGymName": "lever seated leg curl",
+      "equipment": "leverage machine",
+      "externalId": "0599",
+      "externalName": "Lever Seated Leg Curl",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0602",
+      "openGymName": "lever seated reverse fly",
+      "equipment": "leverage machine",
+      "externalId": "0602",
+      "externalName": "Lever Seated Reverse Fly",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0604",
+      "openGymName": "lever shrug",
+      "equipment": "leverage machine",
+      "externalId": "0604",
+      "externalName": "Lever Shrug",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0605",
+      "openGymName": "lever standing calf raise",
+      "equipment": "leverage machine",
+      "externalId": "0605",
+      "externalName": "Lever Standing Calf Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1031",
+      "openGymName": "lever standing hip extension",
+      "equipment": "leverage machine",
+      "externalId": "2286",
+      "externalName": "Lever Standing Hip Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1037",
+      "openGymName": "lever standing rear kick",
+      "equipment": "leverage machine",
+      "externalId": "drv-lever-standing-rear-kick",
+      "externalName": "Lever Standing Rear Kick",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0606",
+      "openGymName": "lever t bar row",
+      "equipment": "leverage machine",
+      "externalId": "drv-lever-t-bar-row",
+      "externalName": "Lever T-Bar Row",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0607",
+      "openGymName": "lever triceps extension",
+      "equipment": "leverage machine",
+      "externalId": "0607",
+      "externalName": "Lever Triceps Extension",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1065",
+      "openGymName": "lying hip lift (on stability ball)",
+      "equipment": "stability ball",
+      "externalId": "drv-lying-hip-lift-on-stability-ball",
+      "externalName": "Lying Hip Lift on Stability Ball",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1163",
+      "openGymName": "lying leg raise",
+      "equipment": "body weight",
+      "externalId": "0865",
+      "externalName": "Lying Leg Raise",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0622",
+      "openGymName": "lying scissor kick",
+      "equipment": "body weight",
+      "externalId": "drv-lying-scissor-kick-female",
+      "externalName": "Lying Scissor Kick",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4288",
+      "openGymName": "middle back stretch",
+      "equipment": "body weight",
+      "externalId": "1405",
+      "externalName": "Middle Back Stretch",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "1403",
+      "openGymName": "neck side stretch",
+      "equipment": "body weight",
+      "externalId": "1403",
+      "externalName": "Neck Side Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "5241",
+      "openGymName": "old school reverse extensions",
+      "equipment": "body weight",
+      "externalId": "drv-old-school-reverse-extensions",
+      "externalName": "Old School Reverse Extensions",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0641",
+      "openGymName": "otis up",
+      "equipment": "weighted",
+      "externalId": "drv-otis-ups",
+      "externalName": "Otis-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0662",
+      "openGymName": "push-up",
+      "equipment": "body weight",
+      "externalId": "drv-push-ups",
+      "externalName": "Push-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0668",
+      "openGymName": "rear decline bridge",
+      "equipment": "body weight",
+      "externalId": "0668",
+      "externalName": "Rear Decline Bridge",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0669",
+      "openGymName": "rear deltoid stretch",
+      "equipment": "body weight",
+      "externalId": "0669",
+      "externalName": "Rear Deltoid Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0872",
+      "openGymName": "reverse crunch",
+      "equipment": "body weight",
+      "externalId": "0872",
+      "externalName": "Reverse Crunch",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0673",
+      "openGymName": "reverse grip machine lat pulldown",
+      "equipment": "leverage machine",
+      "externalId": "0673",
+      "externalName": "Reverse Grip Machine Lat Pulldown",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0674",
+      "openGymName": "reverse grip pull-up",
+      "equipment": "body weight",
+      "externalId": "2327",
+      "externalName": "Reverse Grip Pull-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3553",
+      "openGymName": "rotational push up",
+      "equipment": "body weight",
+      "externalId": "drv-rotate-push-up-female",
+      "externalName": "Rotational Push-Up",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0686",
+      "openGymName": "russian twist (on stability ball arms straight)",
+      "equipment": "stability ball",
+      "externalId": "0211",
+      "externalName": "Russian Twist on Stability Ball (Arms Straight)",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3012",
+      "openGymName": "scapula dips",
+      "equipment": "body weight",
+      "externalId": "3012",
+      "externalName": "Scapula Dips",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0690",
+      "openGymName": "seated lower back stretch",
+      "equipment": "body weight",
+      "externalId": "0690",
+      "externalName": "Seated Lower Back Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1975",
+      "openGymName": "seated shoulder flexor depressor retractor stretch",
+      "equipment": "body weight",
+      "externalId": "2203",
+      "externalName": "Seated Shoulder Flexor, Depressor, Retractor Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0694",
+      "openGymName": "seated twist (on stability ball)",
+      "equipment": "stability ball",
+      "externalId": "0849",
+      "externalName": "Seated Twist on Stability Ball",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1587",
+      "openGymName": "seated wide angle pose sequence",
+      "equipment": "body weight",
+      "externalId": "1587",
+      "externalName": "Seated Wide Angle Pose Sequence",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0700",
+      "openGymName": "side bend (on stability ball)",
+      "equipment": "stability ball",
+      "externalId": "0850",
+      "externalName": "Side Bend on Stability Ball",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0715",
+      "openGymName": "side plank",
+      "equipment": "body weight",
+      "externalId": "0705",
+      "externalName": "Side Plank",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0721",
+      "openGymName": "side wrist pull stretch",
+      "equipment": "body weight",
+      "externalId": "0721",
+      "externalName": "Side Wrist Pull Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4309",
+      "openGymName": "single leg stretch (bent knee)",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-single-leg-stretch-bent-knee",
+      "externalName": "Single Leg Stretch (Bent Knee)",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4310",
+      "openGymName": "single straight leg stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-single-straight-leg-stretch",
+      "externalName": "Single Straight Leg Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0743",
+      "openGymName": "sled hack squat",
+      "equipment": "sled machine",
+      "externalId": "0743",
+      "externalName": "Sled Hack Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0750",
+      "openGymName": "smith chair squat",
+      "equipment": "smith machine",
+      "externalId": "0750",
+      "externalName": "Smith Chair Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0765",
+      "openGymName": "smith seated shoulder press",
+      "equipment": "smith machine",
+      "externalId": "0765",
+      "externalName": "Smith Seated Shoulder Press",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0777",
+      "openGymName": "spell caster",
+      "equipment": "dumbbell",
+      "externalId": "0777",
+      "externalName": "Spell Caster",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1363",
+      "openGymName": "spine stretch",
+      "equipment": "body weight",
+      "externalId": "1363",
+      "externalName": "Spine Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1197",
+      "openGymName": "squat",
+      "equipment": "body weight",
+      "externalId": "drv-squat",
+      "externalName": "Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1813",
+      "openGymName": "standing back rotation stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-standing-back-rotation-stretch",
+      "externalName": "Standing Back Rotation Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0789",
+      "openGymName": "standing hamstring stretch",
+      "equipment": "body weight",
+      "externalId": "1511",
+      "externalName": "Standing Hamstring Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0794",
+      "openGymName": "standing lateral stretch",
+      "equipment": "body weight",
+      "externalId": "0794",
+      "externalName": "Standing Lateral Stretch",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "1059",
+      "openGymName": "standing quadriceps stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-quadriceps-stretch",
+      "externalName": "Standing Quadriceps Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "1796",
+      "openGymName": "standing reach up back rotation stretch",
+      "equipment": "body weight",
+      "externalId": "drv-stretching-standing-reach-up-back-rotation-stretch",
+      "externalName": "Standing Reach Up Back Rotation Stretch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "4620",
+      "openGymName": "twisting crunch",
+      "equipment": "body weight",
+      "externalId": "0985",
+      "externalName": "Twisting Crunch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "3622",
+      "openGymName": "v up",
+      "equipment": "body weight",
+      "externalId": "drv-v-up",
+      "externalName": "V-Up",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0826",
+      "openGymName": "vertical leg raise (on parallel bars)",
+      "equipment": "body weight",
+      "externalId": "0826",
+      "externalName": "Vertical Leg Raise (on parallel bars)",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0836",
+      "openGymName": "weighted leg extension crunch",
+      "equipment": "weighted",
+      "externalId": "0832",
+      "externalName": "Weighted Leg Extension Crunch",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0839",
+      "openGymName": "weighted lying twist",
+      "equipment": "weighted",
+      "externalId": "0846",
+      "externalName": "Weighted Lying Twist",
+      "figures": [
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0851",
+      "openGymName": "weighted sissy squat",
+      "equipment": "weighted",
+      "externalId": "0851",
+      "externalName": "Weighted Sissy Squat",
+      "figures": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "openGymId": "0853",
+      "openGymName": "weighted standing curl",
+      "equipment": "weighted",
+      "externalId": "0853",
+      "externalName": "Weighted Standing Curl",
+      "figures": [
+        "male"
+      ]
+    },
+    {
+      "openGymId": "1428",
+      "openGymName": "wrist circles",
+      "equipment": "body weight",
+      "externalId": "1428",
+      "externalName": "Wrist Circles",
+      "figures": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "externalId": "0489",
+      "name": "45 Degree Hyperextension",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-45-degree-bycicle-twisting-crunch",
+      "name": "45-Degree Bicycle Twisting Crunch",
+      "equipment": "body weight",
+      "reason": "ambiguous external name/equipment"
+    },
+    {
+      "externalId": "drv-45-degree-bycicle-twisting-crunch-1",
+      "name": "45-Degree Bicycle Twisting Crunch",
+      "equipment": "body weight",
+      "reason": "ambiguous external name/equipment"
+    },
+    {
+      "externalId": "drv-stretching-all-fours-squad-stretch",
+      "name": "All Fours Groin Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1017",
+      "name": "Band One Arm Front Raise",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-band-one-leg-kickback-bent-position",
+      "name": "Band One-Leg Kickback (Bent Position)",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0976",
+      "name": "Band Prone Leg Curl",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-band-decline-sit-ups",
+      "name": "Band Resisted Decline Sit-Up",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-band-warm-up-shoulder-stretch",
+      "name": "Band Shoulder Warm-Up Stretch",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0999",
+      "name": "Band Standing Calf Raise",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1408",
+      "name": "Band Standing Lift",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "new-band-triceps-pushdown",
+      "name": "Band Triceps Pushdown",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1435",
+      "name": "Barbell Back Squat",
+      "equipment": "barbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-barbell-seated-behind-head-military-press",
+      "name": "Barbell Seated Behind-The-Neck Press",
+      "equipment": "barbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0027",
+      "name": "Barbell Underhand Bent-Over Row",
+      "equipment": "barbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-crunch-on-bench",
+      "name": "Bench Crunch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-bench-dips",
+      "name": "Bench Dips",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0570",
+      "name": "Bench Pull-Up",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-bridge-pose-setu-bandhasana",
+      "name": "Bridge Pose (Setu Bandhasana)",
+      "equipment": "body weight",
+      "reason": "ambiguous external name/equipment"
+    },
+    {
+      "externalId": "drv-stretching-bridge-pose-setu-bandhasana-1",
+      "name": "Bridge Pose (Setu Bandhasana)",
+      "equipment": "body weight",
+      "reason": "ambiguous external name/equipment"
+    },
+    {
+      "externalId": "0974",
+      "name": "Cable Close Grip Lat Pulldown",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0154",
+      "name": "Cable Crossover Reverse Fly",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "2616",
+      "name": "Cable One Arm Lateral Pulldown",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0194",
+      "name": "Cable Rope Overhead Triceps Extension",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0200",
+      "name": "Cable Rope Triceps Pushdown",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1723",
+      "name": "Cable Triceps Pushdown",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1378",
+      "name": "Calf Stretch with Rope",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1599",
+      "name": "Calf Stretch with Strap",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-cardio-exercises",
+      "name": "Cardio Exercise",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-cardio-exercises-machine",
+      "name": "Cardio Machine Exercise",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-cardio-exercises-machines",
+      "name": "Cardio Machine Workouts",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-chest-dips",
+      "name": "Chest Dips",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-close-feet-leg-press",
+      "name": "Close Feet Leg Press",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0301",
+      "name": "Decline Dumbbell Bench Press",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0302",
+      "name": "Decline Dumbbell Fly",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1274",
+      "name": "Deep Push-Up",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0361",
+      "name": "Dumbbell Alternating Shoulder Press",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0364",
+      "name": "Dumbbell Behind-the-Back Wrist Curl",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1330",
+      "name": "Dumbbell Hammer Grip Incline Bench Row",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0377",
+      "name": "Dumbbell Rear Delt Row",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1167",
+      "name": "Dynamic Chest Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "2141",
+      "name": "Elliptical Trainer",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1338",
+      "name": "Exercise Ball Sit-Up",
+      "equipment": "stability ball",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1339",
+      "name": "Exercise Ball Spinal Stretch",
+      "equipment": "stability ball",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "2407",
+      "name": "EZ Bar Biceps Curl",
+      "equipment": "ez barbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0061",
+      "name": "EZ Bar Lying Triceps Extension",
+      "equipment": "ez barbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0620",
+      "name": "Flat Bench Cable Fly",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-flexion-leg-sit-up",
+      "name": "Flexion Leg Sit-Up Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0274",
+      "name": "Floor Crunch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-front-toe-touch",
+      "name": "Front Toe Touch Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-hip-raise-bridge",
+      "name": "Glute Bridge",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1564",
+      "name": "Hip Flexor and Quadriceps Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0325",
+      "name": "Incline Leg Hip Raise",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0981",
+      "name": "Jackknife Floor",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-jack-split-crunches",
+      "name": "Jackknife Split Crunch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1771",
+      "name": "Kneeling Triceps Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0600",
+      "name": "Leg Raise Crunch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-leg-raise-hip-lift",
+      "name": "Leg Raise with Hip Lift",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0577",
+      "name": "Lever Lying Chest Press",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-quadriceps-lying-stretch",
+      "name": "Lying Quadriceps Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1002",
+      "name": "Lying Straight Leg Raise",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0640",
+      "name": "Medicine Ball Wall Sit-Up",
+      "equipment": "weighted",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0553",
+      "name": "Military Press",
+      "equipment": "barbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1259",
+      "name": "Overhead Chest Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-lever-pec-deck-fly",
+      "name": "Pec Deck Fly",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1388",
+      "name": "Peroneals Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-corkscrew-pilates",
+      "name": "Pilates Corkscrew",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-hundred-pilates",
+      "name": "Pilates Hundred",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-plyo-side-lunge-stretch",
+      "name": "Plyometric Side Lunge Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1429",
+      "name": "Pull-Up (Wide Grip)",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-chin-ups-pull-ups",
+      "name": "Pull-Up / Chin-Up",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-hip-flexor-stretch-rear-foot-elevated",
+      "name": "Rear Foot Elevated Hip Flexor Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-band-high-fly",
+      "name": "Resistance Band High Fly",
+      "equipment": "band",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0672",
+      "name": "Reverse Dip Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0207",
+      "name": "Reverse-Grip Cable Lat Pulldown",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-ring-high-row",
+      "name": "Ring High Row",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1585",
+      "name": "Runner's Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-running",
+      "name": "Running",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0285",
+      "name": "Seated Alternating Dumbbell Curl",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-sitting-bent-over-back-stretch",
+      "name": "Seated Bent Over Back Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-boat-stretch",
+      "name": "Seated Boat Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0208",
+      "name": "Seated Cable Row (V-Grip)",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0218",
+      "name": "Seated Cable Row (Wide-Grip)",
+      "equipment": "cable",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1390",
+      "name": "Seated Calf Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0289",
+      "name": "Seated Dumbbell Shoulder Press",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1011",
+      "name": "Seated Straight Arm Twist",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-seated-twist-straight-arm",
+      "name": "Seated Twist Stretch (Straight Arm)",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0651",
+      "name": "Shoulder-Width Pull-Up",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-slopes-towards-stretch",
+      "name": "Side Bend Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1757",
+      "name": "Single Dumbbell Stiff-Leg Deadlift",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-sit-ups",
+      "name": "Sit-Up",
+      "equipment": "body weight",
+      "reason": "ambiguous external name/equipment"
+    },
+    {
+      "externalId": "drv-sit-up",
+      "name": "Sit-Up",
+      "equipment": "body weight",
+      "reason": "ambiguous external name/equipment"
+    },
+    {
+      "externalId": "0738",
+      "name": "Sled 45 Degree Calf Press",
+      "equipment": "sled machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0740",
+      "name": "Sled 45 Degree Wide Leg Press",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "1393",
+      "name": "Smith Machine Calf Raise",
+      "equipment": "smith machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0752",
+      "name": "Smith Machine Deadlift",
+      "equipment": "smith machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0748",
+      "name": "Smith Machine Leg Press",
+      "equipment": "smith machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0353",
+      "name": "Stability Ball Leg Curl",
+      "equipment": "stability ball",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0271",
+      "name": "Stability Ball Leg Elevated Crunch",
+      "equipment": "stability ball",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-stairs-calf-stretch",
+      "name": "Stairs Calf Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-adductor-stretch",
+      "name": "Standing Adductor Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-standing-bench-calf-stretch",
+      "name": "Standing Bench Calf Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-ceiling-look-stretch",
+      "name": "Standing Hip Flexor and Abdominal Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0484",
+      "name": "Standing Knee Raise Stretch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-stretching-standing-side-bend-bent-arm",
+      "name": "Standing Side Bend Stretch (Bent Arm)",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0796",
+      "name": "Standing Wheel Rollout",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "2138",
+      "name": "Stationary Bike",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-crunch-straight-leg-up",
+      "name": "Straight-Leg Up Crunch",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "0350",
+      "name": "Supine Dumbbell Biceps Curl",
+      "equipment": "dumbbell",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-treadmill-running",
+      "name": "Treadmill Running",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-triceps-dips",
+      "name": "Triceps Dips",
+      "equipment": "body weight",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-walk-wave-machine",
+      "name": "Walk Wave Machine",
+      "equipment": "leverage machine",
+      "reason": "no exact match"
+    },
+    {
+      "externalId": "drv-cable-bar-lateral-pulldown-wide-shoulder-grip",
+      "name": "Wide Grip Cable Lat Pulldown",
+      "equipment": "cable",
+      "reason": "no exact match"
+    }
+  ]
+}

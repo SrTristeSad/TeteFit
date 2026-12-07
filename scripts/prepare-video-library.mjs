@@ -14,6 +14,10 @@ if (!directory) {
   process.exit(0)
 }
 const root = path.resolve(directory)
+for (const file of ['LICENSE','VIDEO-LICENSE.txt']) {
+  const full = path.join(root,file)
+  if (!fs.existsSync(full) || !fs.statSync(full).isFile() || !fs.readFileSync(full,'utf8').trim()) throw Error('Missing license/permission document: '+file)
+}
 const external = JSON.parse(fs.readFileSync(path.join(root,'data/exercises.json'),'utf8'))
 if (!Array.isArray(external)) throw Error('Expected an exercise array')
 const {EXDB} = await import(pathToFileURL(path.join(frontend,'src/lib/exercises-data.js')).href)
@@ -29,6 +33,7 @@ for (const e of external) {
   byId.set(String(e.id),e)
 }
 const manual = reviewFile ? JSON.parse(fs.readFileSync(reviewFile,'utf8')) : {}
+if (!manual || typeof manual !== 'object' || Array.isArray(manual)) throw Error('Expected mapping object')
 const known = new Set(EXDB.map(e=>String(e.id)))
 for (const [id,to] of Object.entries(manual)) if (!known.has(id)||!byId.has(String(to))) throw Error('Invalid reviewed mapping: '+id)
 const probe = file => {

@@ -41,7 +41,8 @@ jobs:
       - name: Check scripts
         run: |
           for script in scripts/*.sh; do bash -n "$script"; done
-          python3 -m py_compile scripts/apply-overlay.py
+          python3 -m py_compile scripts/apply-overlay.py scripts/verify-media-1080.py
+          python3 scripts/test-media-1080.py
       - name: Import pinned openGym and check overlay twice
         run: |
           bash scripts/import-upstream.sh

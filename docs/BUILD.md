@@ -57,3 +57,7 @@ TETEFIT_MEDIA_1080_DIR=/caminho/privado/animacoes bash scripts/build-android.sh
 ```
 
 O script valida os cabeçalhos de todos os WebP e a verificação upstream confirma que o catálogo completo está presente no pacote. Não gerar arquivos por ampliação de 180 px, não extrair mídia do APK original, não publicar a biblioteca privada no GitHub. A verificação de dimensões não comprova origem ou qualidade visual; estas e a licença precisam ser verificadas separadamente. A licença do pacote deve permitir a distribuição no TeteFit. O conjunto 1080 ainda não foi fornecido nem compilado.
+
+### Atualização das preferências de mídia
+
+Novos perfis começam com animações em tamanho completo. Na primeira carga de um perfil local salvo em versões anteriores, apenas a preferência de tamanho da demonstração é migrada para completa; a seleção masculina/feminina, fichas, cargas e histórico permanecem intactos. A preferência de qualidade é fixada em 1080 como alvo, com fallback explícito para os arquivos incluídos. Os testes de regressão da CI validam que o verificador de cabeçalhos rejeita mídia de 180 px, imagens estáticas e conjuntos mistos. Esses testes não comprovam a qualidade visual nem substituem testes em aparelho. A compilação pública permanece em 180 px até obter mídia licenciada.

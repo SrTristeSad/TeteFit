@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { displaySize, nextBudget } from '../overlay/frontend/src/lib/tetefit-display-policy.mjs'
+import { displaySize, nextBudget, normalizeDisplayMode, initialBudget } from '../overlay/frontend/src/lib/tetefit-display-policy.mjs'
 
 test('keeps aspect ratio and bounds for low-resolution display only', () => {
   assert.deepEqual(displaySize(180,180), { width:360,height:360 })
@@ -19,6 +19,16 @@ test('five consecutive slow submissions reduce output, five more return to origi
   let b={limit:360,slow:0}
   for(let i=0;i<5;i++) b=nextBudget(b,25)
   assert.deepEqual(b,{limit:270,slow:0})
+  for(let i=0;i<5;i++) b=nextBudget(b,25)
+  assert.deepEqual(b,{limit:0,slow:0})
+})
+
+test('device preferences are opt-in and light starts at 270', () => {
+  for (const invalid of [null, undefined, '', 'HD', 360, {}]) assert.equal(normalizeDisplayMode(invalid), 'original')
+  assert.deepEqual(initialBudget('original'), { limit:0,slow:0 })
+  assert.deepEqual(initialBudget('auto'), { limit:360,slow:0 })
+  assert.deepEqual(initialBudget('light'), { limit:270,slow:0 })
+  let b=initialBudget('light')
   for(let i=0;i<5;i++) b=nextBudget(b,25)
   assert.deepEqual(b,{limit:0,slow:0})
 })

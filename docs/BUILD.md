@@ -89,3 +89,7 @@ Durante um treino com vídeo original de baixa resolução, o botão Melhorar im
 ### Proteção de desempenho do filtro
 
 O Lanczos-2 calcula oito pesos por fragmento em vez de recalculá-los a cada amostra. A reprodução original continua quando o filtro falha. Cinco submissões consecutivas de desenho acima de 20 ms reduzem a saída de 360 para 270 px; cinco novas submissões lentas desativam o filtro. A medida é de tempo CPU de submissão e não mede diretamente a execução GPU. A camada deixa de desenhar quando o vídeo está fora da tela ou o documento oculto. Testes Node com dimensões e tempos sintéticos cobrem a política de redução, sem processar imagens do catálogo. O ganho visual e o desempenho real ainda requerem teste físico.
+
+### Preferência de exibição por aparelho
+
+Configurações → Treino → Demonstração dos exercícios oferece Original (padrão), Melhorada (360 px com redução adaptativa) e Leve (270 px). A preferência fica no armazenamento local do aparelho, sem sincronização nem mudança de perfil, e é compartilhada pelo botão no cartão. Falhas preservam a animação original. Para evitar vários contextos WebGL simultâneos em uma lista longa, o filtro foi limitado ao cartão de exercício individual, excluindo listas, superséries compactas, clipes HD e mídia personalizada. O modo escolhido não cria uma fonte HD. Testes Node cobrem normalização e orçamento inicial; GPU e aparência real ainda não foram validadas em dispositivo.

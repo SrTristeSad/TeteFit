@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { displaySize, nextBudget } from '../lib/tetefit-display-policy.mjs'
+import { displaySize, nextBudget, initialBudget } from '../lib/tetefit-display-policy.mjs'
+import { useDisplayMode, setDisplayMode } from '../lib/tetefit-display-preference.js'
 
 // Display-only Lanczos-2 resampling. No frame is saved, uploaded or sent to an AI.
 const vertex = `
@@ -96,7 +97,8 @@ function renderer(canvas) {
 
 export default function TeteClipEnhancer({ videoRef, source }) {
   const canvasRef = useRef(null)
-  const [enabled, setEnabled] = useState(false)
+  const mode = useDisplayMode()
+  const enabled = mode !== 'original'
   const [state, setState] = useState('original')
   useEffect(() => {
     if (!enabled) { setState('original'); return }
@@ -105,7 +107,7 @@ export default function TeteClipEnhancer({ videoRef, source }) {
       setState('unavailable'); return
     }
     let engine, stopped = false, frameId = null, visible = true, observer = null
-    let budget = { limit: 360, slow: 0 }, lastState = 'loading'
+    let budget = initialBudget(mode), lastState = 'loading'
     const report = next => { if (lastState !== next) { lastState = next; setState(next) } }
     const stop = () => {
       stopped = true
@@ -156,11 +158,11 @@ export default function TeteClipEnhancer({ videoRef, source }) {
       video.removeEventListener('seeked', draw)
       document.removeEventListener('visibilitychange', draw)
     }
-  }, [enabled, source, videoRef])
+  }, [mode, enabled, source, videoRef])
   return <>
     <canvas ref={canvasRef} className={'tf-clip-filter' + (enabled && (state === 'enhanced' || state === 'light') ? ' visible' : '')} aria-hidden="true"/>
-    <button type="button" className="tf-clip-quality" aria-pressed={enabled && state === 'enhanced'}
-      onClick={e => { e.stopPropagation(); setEnabled(v => !v) }}>
+    <button type="button" className="tf-clip-quality" aria-pressed={enabled && (state === 'enhanced' || state === 'light')}
+      onClick={e => { e.stopPropagation(); setDisplayMode(enabled ? 'original' : 'auto') }}>
       {!enabled ? 'Melhorar imagem' : state === 'enhanced' ? 'Ver original' : state === 'light' ? 'Filtro leve · ver original' : state === 'slow' ? 'Celular lento · original' : state === 'loading' ? 'Original · preparando' : 'Filtro indisponível · original'}
     </button>
   </>

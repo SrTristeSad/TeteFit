@@ -12,3 +12,10 @@ export function nextBudget(previous, milliseconds) {
   if (slow < 5) return { ...previous, slow }
   return previous.limit === 360 ? { limit: 270, slow: 0 } : { limit: 0, slow: 0 }
 }
+
+export function normalizeDisplayMode(value) {
+  return value === 'auto' || value === 'light' ? value : 'original'
+}
+export function initialBudget(mode) {
+  return { limit: normalizeDisplayMode(mode) === 'light' ? 270 : normalizeDisplayMode(mode) === 'auto' ? 360 : 0, slow: 0 }
+}

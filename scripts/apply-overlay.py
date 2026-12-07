@@ -88,7 +88,10 @@ replace("frontend/src/views/Stats.jsx", "<div className=\"hdr\"><SeasonDeco spot
 replace("frontend/src/App.jsx", "<Route path=\"/stats\" element={<Stats />} />", "<Route path=\"/stats\" element={<div className=\"tf-progress\"><Stats /></div>} />")
 replace("frontend/android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java", "        super.onCreate(savedInstanceState);", "        super.onCreate(savedInstanceState);\n        TeteAlarmPlugin.restore(this);")
 replace("frontend/src/components/Media.jsx", "import Icon from './Icon.jsx'", "import Icon from './Icon.jsx'\nimport TeteClipEnhancer from './TeteClipEnhancer.jsx'\nimport { BUILTIN_PX } from '../lib/anim-quality.js'")
-replace("frontend/src/components/Media.jsx", "      {minimizable && (\n        //", "      {minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //")
+restore_original("frontend/src/components/Media.jsx", "      {minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //", "      {minimizable && (\n        //")
+replace("frontend/src/components/Media.jsx", "      {minimizable && (\n        //", "      {teteEnhance && minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //")
+replace("frontend/src/components/Media.jsx", "function BuiltinMedia({ ex, id, compact, minimizable, sayAs })", "function BuiltinMedia({ ex, id, compact, minimizable, sayAs, teteEnhance })")
+replace("frontend/src/views/Workout.jsx", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} />", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} teteEnhance={!listed && !dense && !compact} />")
 # Keep Java namespace and custom plugin classes intact. Change only the installable app ID.
 replace("frontend/android/app/build.gradle", 'applicationId "ch.duartesantos.opengym"', 'applicationId "com.srtristesad.tetefit"')
 for name in ("main", "offline", "debug"):

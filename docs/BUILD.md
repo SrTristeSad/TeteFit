@@ -97,3 +97,7 @@ Configurações → Treino → Demonstração dos exercícios oferece Original (
 ### Ciclo de reprodução do filtro
 
 A camada WebGL cancela callbacks pendentes quando o vídeo é pausado, sai da tela ou o aplicativo é ocultado. Ao voltar, redesenha o quadro visível e continua apenas se o vídeo estiver em reprodução. A prévia de deslize não inicia outro filtro. A troca de mídia local usa a URL vinculada ao exercício atual, evitando apresentar a demonstração anterior enquanto carrega. Chaves React do vídeo e da camada de filtro são distintas. Testes Node verificam quando o agendamento é permitido, mas não substituem testes de reprodução no Android. Nenhum arquivo de animação foi modificado.
+
+### Correção de reaplicação do overlay
+
+A CI 47743433272 falhou ao reaplicar a alteração do cartão Workout.jsx: a restauração reconhecia somente o código original ou a versão intermediária, não a versão final. As migrações de Media.jsx e Workout.jsx agora reconhecem explicitamente o estado final antes dos estados legados. Testes de regressão cobrem as versões conhecidas, duplicação e ausência de âncora; a CI também compara o hash do diff upstream após duas aplicações. A compilação do novo commit precisa ser confirmada.

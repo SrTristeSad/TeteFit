@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import shutil
 import subprocess
+from overlay_patch import migrate_text
 
 root = Path(__file__).resolve().parents[1]
 up = root / "upstream"
@@ -29,6 +30,14 @@ def restore_original(path, previous, original):
         edits[p] = src.replace(previous, original, 1)
     elif original not in src:
         raise SystemExit(f"Cannot restore original media code: {path}")
+
+def migrate(path, original, target, *legacy):
+    p = up / path
+    src = edits.get(p, p.read_text(encoding="utf-8"))
+    try:
+        edits[p] = migrate_text(src, original, target, *legacy)
+    except ValueError as exc:
+        raise SystemExit(f"Migration failed: {path}: {exc}") from exc
 
 replace("frontend/src/App.jsx", "import Home from './views/Home.jsx'", "import Home from './views/Home.jsx'\nimport { TeteWeek, TeteHome } from './views/TeteFit.jsx'")
 replace("frontend/src/App.jsx", '<Route path="/plan" element={<Plan />} />', '<Route path="/tetefit-week" element={<TeteWeek />} />\n      <Route path="/tetefit-alarms" element={<Navigate to="/tetefit-week" replace />} />\n      <Route path="/plan" element={<Plan />} />')
@@ -88,12 +97,9 @@ replace("frontend/src/views/Stats.jsx", "<div className=\"hdr\"><SeasonDeco spot
 replace("frontend/src/App.jsx", "<Route path=\"/stats\" element={<Stats />} />", "<Route path=\"/stats\" element={<div className=\"tf-progress\"><Stats /></div>} />")
 replace("frontend/android/app/src/main/java/ch/duartesantos/opengym/MainActivity.java", "        super.onCreate(savedInstanceState);", "        super.onCreate(savedInstanceState);\n        TeteAlarmPlugin.restore(this);")
 replace("frontend/src/components/Media.jsx", "import Icon from './Icon.jsx'", "import Icon from './Icon.jsx'\nimport TeteClipEnhancer from './TeteClipEnhancer.jsx'\nimport { BUILTIN_PX } from '../lib/anim-quality.js'")
-restore_original("frontend/src/components/Media.jsx", "      {minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //", "      {minimizable && (\n        //")
-restore_original("frontend/src/components/Media.jsx", "      {teteEnhance && minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //", "      {minimizable && (\n        //")
-replace("frontend/src/components/Media.jsx", "      {minimizable && (\n        //", "      {teteEnhance && minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={'filter-' + gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //")
+migrate("frontend/src/components/Media.jsx", "      {minimizable && (\n        //", "      {teteEnhance && minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={'filter-' + gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //", "      {minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //", "      {teteEnhance && minimizable && !compact && !mini && hasClip && BUILTIN_PX <= 240 && <TeteClipEnhancer key={gif} videoRef={videoRef} source={clipSrc} />}\n      {minimizable && (\n        //")
 replace("frontend/src/components/Media.jsx", "function BuiltinMedia({ ex, id, compact, minimizable, sayAs })", "function BuiltinMedia({ ex, id, compact, minimizable, sayAs, teteEnhance })")
-restore_original("frontend/src/views/Workout.jsx", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} teteEnhance={!listed && !dense && !compact} />", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} />")
-replace("frontend/src/views/Workout.jsx", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} />", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} teteEnhance={!listed && !dense && !compact && !tetePreview} />")
+migrate("frontend/src/views/Workout.jsx", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} />", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} teteEnhance={!listed && !dense && !compact && !tetePreview} />", "<Media ex={ex} notes={entry.target?.notes} key={entry.id} compact={compact} minimizable sayAs={exSay} teteEnhance={!listed && !dense && !compact} />")
 replace("frontend/src/components/Media.jsx", "export function useClipInMemory(src, inApp = MOBILE) {\n  const [url, setUrl] = useState(() => (src && inApp ? clipCache.get(src) || null : src))\n  useEffect(() => {\n    if (!src || !inApp) { setUrl(src); return }\n    let alive = true\n    setUrl(clipCache.get(src) || null)\n    // A read that fails falls back to the URL itself: playing slowly beats not playing.\n    loadClip(src).then(u => { if (alive) setUrl(u) }, () => { if (alive) setUrl(src) })\n    return () => { alive = false }\n  }, [src, inApp])\n  return url\n}", "export function useClipInMemory(src, inApp = MOBILE) {\n  const [entry, setEntry] = useState(() => ({ src, url: src && inApp ? clipCache.get(src) || null : src }))\n  useEffect(() => {\n    if (!src || !inApp) return\n    let alive = true\n    setEntry({ src, url: clipCache.get(src) || null })\n    // A read that fails falls back to the URL itself.\n    loadClip(src).then(u => { if (alive) setEntry({ src, url: u }) }, () => { if (alive) setEntry({ src, url: src }) })\n    return () => { alive = false }\n  }, [src, inApp])\n  // A new exercise must never display the previous exercise while its clip loads.\n  return !src || !inApp ? src : entry.src === src ? entry.url : clipCache.get(src) || null\n}")
 replace("frontend/src/views/Workout.jsx", "function ExerciseBlock({ entryIdx, compact, listed, dense, editing,", "function ExerciseBlock({ entryIdx, compact, listed, dense, editing, tetePreview,")
 replace("frontend/src/views/Workout.jsx", ") : <ExerciseBlock entryIdx={adjacent[0]}", ") : <ExerciseBlock entryIdx={adjacent[0]} tetePreview")

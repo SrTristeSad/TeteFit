@@ -44,6 +44,7 @@ jobs:
           for script in scripts/*.sh; do bash -n "$script"; done
           python3 -m py_compile scripts/apply-overlay.py scripts/verify-media-1080.py
           python3 scripts/test-media-1080.py
+          python3 tests/test-overlay-migration.py
           node --test tests/display-policy.test.mjs
           mkdir -p /tmp/tetefit-alarm-tests
           javac -d /tmp/tetefit-alarm-tests overlay/frontend/android/app/src/main/java/ch/duartesantos/opengym/WeeklyAlarmTime.java tests/WeeklyAlarmTimeTest.java
@@ -52,7 +53,10 @@ jobs:
         run: |
           bash scripts/import-upstream.sh
           python3 scripts/apply-overlay.py
+          git -C upstream diff --binary | sha256sum > /tmp/tetefit-overlay-first.sha
           python3 scripts/apply-overlay.py
+          git -C upstream diff --binary | sha256sum > /tmp/tetefit-overlay-second.sha
+          diff -u /tmp/tetefit-overlay-first.sha /tmp/tetefit-overlay-second.sha
       - name: Build and verify APK
         run: bash scripts/build-android.sh
       - name: Upload test APK
